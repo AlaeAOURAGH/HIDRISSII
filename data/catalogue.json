@@ -112,6 +112,57 @@
     ]
   },
   {
+    "name": "WATHIUM BLADE",
+    "price": 5300,
+    "in_stock": false,
+    "images": [
+      "/img/wathium-blade-front-1200.webp",
+      "/img/wathium-blade-1-1200.webp",
+      "/img/wathium-blade-2-1200.webp",
+      "/img/wathium-blade-3-1200.webp",
+      "/img/wathium-blade-4-1200.webp",
+      "/img/wathium-blade-5-1200.webp",
+      "/img/wathium-blade-6-1200.webp",
+      "/img/wathium-blade-7-1200.webp",
+      "/img/wathium-blade-8-1200.webp",
+      "/img/wathium-blade-9-1200.webp"
+    ],
+    "brand": "WATHIUM",
+    "category": "city",
+    "power": "2000W MAX",
+    "speed": "45 km/h",
+    "range": "40-50 km",
+    "short_desc": {
+      "fr": "Trottinette homologuée 2026. Moteur 2000W, idéale pour les trajets quotidiens en ville.",
+      "ar": "دراجة مرخّصة 2026. محرّك 2000 واط، مثالية للتنقّلات اليومية في المدينة."
+    },
+    "desc": {
+      "fr": "La WATHIUM BLADE est une trottinette homologuée 2026, conçue pour les trajets urbains quotidiens. Son moteur 2000W MAX et sa batterie 48V 15Ah offrent 45 km/h et jusqu'à 50 km d'autonomie. Disponible en deux coloris.",
+      "ar": "WATHIUM BLADE دراجة مرخّصة لعام 2026، مصمّمة للتنقّلات الحضرية اليومية. محرّكها 2000 واط MAX وبطاريتها 48 فولت 15 أمبير يوفّران سرعة 45 كلم/س ومدى يصل إلى 50 كلم. متوفّرة بلونين."
+    },
+    "features": {
+      "fr": [
+        "Moteur 2000W MAX",
+        "Batterie 48V 15Ah",
+        "Trottinette homologuée 2026",
+        "Autonomie 40-50 km",
+        "Disponible en 2 coloris",
+        "Garantie incluse"
+      ],
+      "ar": [
+        "محرّك 2000 واط MAX",
+        "بطارية 48 فولت 15 أمبير",
+        "دراجة مرخّصة 2026",
+        "مدى 40-50 كلم",
+        "متوفّرة بلونين",
+        "مع الضمان"
+      ]
+    },
+    "badge": {
+      "fr": "Homologuée 2026",
+      "ar": "مرخّصة 2026"
+    },
+    "id": "wathium-blade",
     "category_label": {
       "fr": "Urbain",
       "ar": "حضري"
@@ -221,58 +272,7 @@
         "w": 1200,
         "h": 1600
       }
-    },
-    "id": "wathium-blade",
-    "name": "WATHIUM BLADE",
-    "category": "city",
-    "brand": "WATHIUM",
-    "price": 5300,
-    "in_stock": true,
-    "power": "2000W MAX",
-    "speed": "45 km/h",
-    "range": "40-50 km",
-    "badge": {
-      "fr": "Homologuée 2026",
-      "ar": "مرخّصة 2026"
-    },
-    "short_desc": {
-      "fr": "Trottinette homologuée 2026. Moteur 2000W, idéale pour les trajets quotidiens en ville.",
-      "ar": "دراجة مرخّصة 2026. محرّك 2000 واط، مثالية للتنقّلات اليومية في المدينة."
-    },
-    "desc": {
-      "fr": "La WATHIUM BLADE est une trottinette homologuée 2026, conçue pour les trajets urbains quotidiens. Son moteur 2000W MAX et sa batterie 48V 15Ah offrent 45 km/h et jusqu'à 50 km d'autonomie. Disponible en deux coloris.",
-      "ar": "WATHIUM BLADE دراجة مرخّصة لعام 2026، مصمّمة للتنقّلات الحضرية اليومية. محرّكها 2000 واط MAX وبطاريتها 48 فولت 15 أمبير يوفّران سرعة 45 كلم/س ومدى يصل إلى 50 كلم. متوفّرة بلونين."
-    },
-    "features": {
-      "fr": [
-        "Moteur 2000W MAX",
-        "Batterie 48V 15Ah",
-        "Trottinette homologuée 2026",
-        "Autonomie 40-50 km",
-        "Disponible en 2 coloris",
-        "Garantie incluse"
-      ],
-      "ar": [
-        "محرّك 2000 واط MAX",
-        "بطارية 48 فولت 15 أمبير",
-        "دراجة مرخّصة 2026",
-        "مدى 40-50 كلم",
-        "متوفّرة بلونين",
-        "مع الضمان"
-      ]
-    },
-    "images": [
-      "/img/wathium-blade-front-1200.webp",
-      "/img/wathium-blade-1-1200.webp",
-      "/img/wathium-blade-2-1200.webp",
-      "/img/wathium-blade-3-1200.webp",
-      "/img/wathium-blade-4-1200.webp",
-      "/img/wathium-blade-5-1200.webp",
-      "/img/wathium-blade-6-1200.webp",
-      "/img/wathium-blade-7-1200.webp",
-      "/img/wathium-blade-8-1200.webp",
-      "/img/wathium-blade-9-1200.webp"
-    ]
+    }
   },
   {
     "category_label": {
