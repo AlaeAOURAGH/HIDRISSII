@@ -298,6 +298,56 @@
     ]
   },
   {
+    "name": "NXRIDE",
+    "price": 2694,
+    "in_stock": true,
+    "images": [
+      "/img/nxride-front-1200.webp",
+      "/img/nxride-1-1200.webp",
+      "/img/nxride-2-1200.webp",
+      "/img/nxride-3-1200.webp",
+      "/img/nxride-4-1200.webp",
+      "/img/nxride-5-1200.webp",
+      "/img/nxride-6-1200.webp",
+      "/img/nxride-7-1200.webp",
+      "/img/nxride-8-1200.webp"
+    ],
+    "brand": "NXRIDE",
+    "category": "city",
+    "power": "700W",
+    "speed": "30-35 km/h",
+    "range": "25-35 km",
+    "short_desc": {
+      "fr": "Trottinette urbaine performante et sécurisée, riche en accessoires. Confort et praticité au quotidien.",
+      "ar": "دراجة حضرية أنيقة وآمنة، غنية بالملحقات. راحة وعملية في كل يوم."
+    },
+    "desc": {
+      "fr": "La trottinette NXRIDE est la solution idéale pour ceux qui recherchent un moyen de transport urbain à la fois performant, sécurisé et riche en accessoires. Avec son design moderne et ses multiples coloris, elle allie confort de conduite et praticité pour vos trajets quotidiens.",
+      "ar": "دراجة NXRIDE هي الحل المثالي لمن يبحث عن وسيلة نقل حضرية عالية الأداء وآمنة وغنية بالملحقات. بتصميمها العصري وألوانها المتعدّدة، تجمع بين راحة القيادة والعملية لتنقّلاتك اليومية."
+    },
+    "features": {
+      "fr": [
+        "Moteur 700W",
+        "Batterie lithium 36V / 10,5Ah",
+        "Pneus 10 pouces",
+        "Suspension avant",
+        "Frein à disque arrière",
+        "Clignotants disponibles"
+      ],
+      "ar": [
+        "محرّك 700 واط",
+        "بطارية ليثيوم 36 فولت / 10,5 أمبير",
+        "عجلات 10 إنش",
+        "تعليق أمامي",
+        "فرامل قرصية خلفية",
+        "إشارات انعطاف متوفّرة"
+      ]
+    },
+    "badge": {
+      "fr": "Clignotants inclus",
+      "ar": "إشارات الانعطاف"
+    },
+    "id": "nxride",
     "category_label": {
       "fr": "Urbain",
       "ar": "حضري"
@@ -401,57 +451,7 @@
         "w": 1200,
         "h": 1600
       }
-    },
-    "id": "nxride",
-    "name": "NXRIDE",
-    "category": "city",
-    "brand": "NXRIDE",
-    "price": 3100,
-    "in_stock": true,
-    "power": "700W",
-    "speed": "30-35 km/h",
-    "range": "25-35 km",
-    "badge": {
-      "fr": "Clignotants inclus",
-      "ar": "إشارات الانعطاف"
-    },
-    "short_desc": {
-      "fr": "Trottinette urbaine performante et sécurisée, riche en accessoires. Confort et praticité au quotidien.",
-      "ar": "دراجة حضرية أنيقة وآمنة، غنية بالملحقات. راحة وعملية في كل يوم."
-    },
-    "desc": {
-      "fr": "La trottinette NXRIDE est la solution idéale pour ceux qui recherchent un moyen de transport urbain à la fois performant, sécurisé et riche en accessoires. Avec son design moderne et ses multiples coloris, elle allie confort de conduite et praticité pour vos trajets quotidiens.",
-      "ar": "دراجة NXRIDE هي الحل المثالي لمن يبحث عن وسيلة نقل حضرية عالية الأداء وآمنة وغنية بالملحقات. بتصميمها العصري وألوانها المتعدّدة، تجمع بين راحة القيادة والعملية لتنقّلاتك اليومية."
-    },
-    "features": {
-      "fr": [
-        "Moteur 700W",
-        "Batterie lithium 36V / 10,5Ah",
-        "Pneus 10 pouces",
-        "Suspension avant",
-        "Frein à disque arrière",
-        "Clignotants disponibles"
-      ],
-      "ar": [
-        "محرّك 700 واط",
-        "بطارية ليثيوم 36 فولت / 10,5 أمبير",
-        "عجلات 10 إنش",
-        "تعليق أمامي",
-        "فرامل قرصية خلفية",
-        "إشارات انعطاف متوفّرة"
-      ]
-    },
-    "images": [
-      "/img/nxride-front-1200.webp",
-      "/img/nxride-1-1200.webp",
-      "/img/nxride-2-1200.webp",
-      "/img/nxride-3-1200.webp",
-      "/img/nxride-4-1200.webp",
-      "/img/nxride-5-1200.webp",
-      "/img/nxride-6-1200.webp",
-      "/img/nxride-7-1200.webp",
-      "/img/nxride-8-1200.webp"
-    ]
+    }
   },
   {
     "category_label": {
