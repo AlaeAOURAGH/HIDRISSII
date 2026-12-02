@@ -1222,6 +1222,51 @@
     }
   },
   {
+    "name": "TEKNES pro plus",
+    "price": 3700,
+    "in_stock": true,
+    "images": [
+      "/img/teknes-kcity-front-1200.webp",
+      "/img/teknes-kcity-1-1200.webp",
+      "/img/teknes-kcity-2-1200.webp",
+      "/img/teknes-kcity-3-1200.webp"
+    ],
+    "brand": "TEKNES",
+    "category": "city",
+    "power": "500W",
+    "speed": "35 km/h",
+    "range": "45km",
+    "short_desc": {
+      "fr": "Deck surbaissé, gros pneus 10 pouces et conduite souple. Le confort urbain avant tout.",
+      "ar": "منصة منخفضة، عجلات كبيرة 10 إنش وقيادة سلسة. الراحة الحضرية أولاً."
+    },
+    "desc": {
+      "fr": "La TEKNES KCITY mise sur le confort urbain : deck surbaissé, gros pneus de 10 pouces et conduite souple. Son moteur 500W et sa batterie 48V offrent 30 km/h et jusqu'à 35 km d'autonomie. Pliable, écran LED au guidon et freins à disque — la compagne idéale des trajets quotidiens en ville.",
+      "ar": "تراهن TEKNES KCITY على الراحة الحضرية: منصة منخفضة، عجلات كبيرة 10 إنش وقيادة سلسة. محرّكها 500 واط وبطاريتها 48 فولت يوفّران 30 كلم/س ومدى يصل إلى 35 كلم. قابلة للطي، شاشة LED في المقود وفرامل قرصية — الرفيق المثالي للتنقّلات اليومية في المدينة."
+    },
+    "features": {
+      "fr": [
+        "Moteur 500W",
+        "Batterie 48V 10Ah",
+        "Deck surbaissé confort",
+        "Gros pneus 10 pouces",
+        "Frein à disque",
+        "Écran LED · pliable"
+      ],
+      "ar": [
+        "محرّك 500 واط",
+        "بطارية 48 فولت 10 أمبير",
+        "منصة منخفضة مريحة",
+        "عجلات كبيرة 10 إنش",
+        "فرامل قرصية",
+        "شاشة LED · قابلة للطي"
+      ]
+    },
+    "badge": {
+      "fr": "Confort",
+      "ar": "الراحة"
+    },
+    "id": "teknes-kcity",
     "category_label": {
       "fr": "Urbain",
       "ar": "حضري"
@@ -1295,52 +1340,7 @@
         "w": 1200,
         "h": 1600
       }
-    },
-    "id": "teknes-kcity",
-    "name": "TEKNES KCITY",
-    "category": "city",
-    "brand": "TEKNES",
-    "price": 3200,
-    "in_stock": true,
-    "power": "500W",
-    "speed": "30 km/h",
-    "range": "30-35 km",
-    "badge": {
-      "fr": "Confort",
-      "ar": "الراحة"
-    },
-    "short_desc": {
-      "fr": "Deck surbaissé, gros pneus 10 pouces et conduite souple. Le confort urbain avant tout.",
-      "ar": "منصة منخفضة، عجلات كبيرة 10 إنش وقيادة سلسة. الراحة الحضرية أولاً."
-    },
-    "desc": {
-      "fr": "La TEKNES KCITY mise sur le confort urbain : deck surbaissé, gros pneus de 10 pouces et conduite souple. Son moteur 500W et sa batterie 48V offrent 30 km/h et jusqu'à 35 km d'autonomie. Pliable, écran LED au guidon et freins à disque — la compagne idéale des trajets quotidiens en ville.",
-      "ar": "تراهن TEKNES KCITY على الراحة الحضرية: منصة منخفضة، عجلات كبيرة 10 إنش وقيادة سلسة. محرّكها 500 واط وبطاريتها 48 فولت يوفّران 30 كلم/س ومدى يصل إلى 35 كلم. قابلة للطي، شاشة LED في المقود وفرامل قرصية — الرفيق المثالي للتنقّلات اليومية في المدينة."
-    },
-    "features": {
-      "fr": [
-        "Moteur 500W",
-        "Batterie 48V 10Ah",
-        "Deck surbaissé confort",
-        "Gros pneus 10 pouces",
-        "Frein à disque",
-        "Écran LED · pliable"
-      ],
-      "ar": [
-        "محرّك 500 واط",
-        "بطارية 48 فولت 10 أمبير",
-        "منصة منخفضة مريحة",
-        "عجلات كبيرة 10 إنش",
-        "فرامل قرصية",
-        "شاشة LED · قابلة للطي"
-      ]
-    },
-    "images": [
-      "/img/teknes-kcity-front-1200.webp",
-      "/img/teknes-kcity-1-1200.webp",
-      "/img/teknes-kcity-2-1200.webp",
-      "/img/teknes-kcity-3-1200.webp"
-    ]
+    }
   },
   {
     "category_label": {
