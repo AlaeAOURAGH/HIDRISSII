@@ -1094,6 +1094,52 @@
     }
   },
   {
+    "name": "KEPOW MAX",
+    "price": 4500,
+    "in_stock": false,
+    "images": [
+      "/img/kepow-max-front-1200.webp",
+      "/img/kepow-max-1-1200.webp",
+      "/img/kepow-max-2-1200.webp",
+      "/img/kepow-max-3-1200.webp",
+      "/img/kepow-max-4-1200.webp"
+    ],
+    "brand": "KEPOW",
+    "category": "city",
+    "power": "800W",
+    "speed": "45 km/h",
+    "range": "45-55 km",
+    "short_desc": {
+      "fr": "Commuter premium, moteur 800W, app Tuya et pneus tubeless 10 pouces. Connectée et confortable.",
+      "ar": "دراجة تنقّل فاخرة، محرّك 800 واط، تطبيق Tuya وعجلات tubeless 10 إنش. متّصلة ومريحة."
+    },
+    "desc": {
+      "fr": "La KEPOW MAX reprend les codes des grands commuters premium : moteur brushless 800W, batterie 48V 15Ah pour 45 à 55 km d'autonomie et 45 km/h (débridable). Pneus tubeless 10 pouces, double frein à disque, suspension, écran LED et contrôle via l'application Tuya — la trottinette quotidienne idéale, connectée et fiable.",
+      "ar": "تستلهم KEPOW MAX رموز كبرى دراجات التنقّل الفاخرة: محرّك brushless 800 واط، بطارية 48 فولت 15 أمبير لمدى 45 إلى 55 كلم وسرعة 45 كلم/س (قابلة لرفع التقييد). عجلات tubeless 10 إنش، فرامل قرصية مزدوجة، تعليق، شاشة LED وتحكّم عبر تطبيق Tuya — دراجة التنقّل اليومية المثالية، متّصلة وموثوقة."
+    },
+    "features": {
+      "fr": [
+        "Moteur brushless 800W",
+        "Batterie 48V 15Ah",
+        "Pneus tubeless 10 pouces",
+        "Double frein à disque",
+        "Contrôle via app Tuya",
+        "Écran LED · suspension · pliable"
+      ],
+      "ar": [
+        "محرّك brushless 800 واط",
+        "بطارية 48 فولت 15 أمبير",
+        "عجلات tubeless 10 إنش",
+        "فرامل قرصية مزدوجة",
+        "تحكّم عبر تطبيق Tuya",
+        "شاشة LED · تعليق · قابلة للطي"
+      ]
+    },
+    "badge": {
+      "fr": "App Tuya",
+      "ar": "تطبيق Tuya"
+    },
+    "id": "kepow-max",
     "category_label": {
       "fr": "Commuter",
       "ar": "للتنقّل اليومي"
@@ -1173,53 +1219,7 @@
         "w": 1200,
         "h": 1600
       }
-    },
-    "id": "kepow-max",
-    "name": "KEPOW MAX",
-    "category": "city",
-    "brand": "KEPOW",
-    "price": 4500,
-    "in_stock": true,
-    "power": "800W",
-    "speed": "45 km/h",
-    "range": "45-55 km",
-    "badge": {
-      "fr": "App Tuya",
-      "ar": "تطبيق Tuya"
-    },
-    "short_desc": {
-      "fr": "Commuter premium, moteur 800W, app Tuya et pneus tubeless 10 pouces. Connectée et confortable.",
-      "ar": "دراجة تنقّل فاخرة، محرّك 800 واط، تطبيق Tuya وعجلات tubeless 10 إنش. متّصلة ومريحة."
-    },
-    "desc": {
-      "fr": "La KEPOW MAX reprend les codes des grands commuters premium : moteur brushless 800W, batterie 48V 15Ah pour 45 à 55 km d'autonomie et 45 km/h (débridable). Pneus tubeless 10 pouces, double frein à disque, suspension, écran LED et contrôle via l'application Tuya — la trottinette quotidienne idéale, connectée et fiable.",
-      "ar": "تستلهم KEPOW MAX رموز كبرى دراجات التنقّل الفاخرة: محرّك brushless 800 واط، بطارية 48 فولت 15 أمبير لمدى 45 إلى 55 كلم وسرعة 45 كلم/س (قابلة لرفع التقييد). عجلات tubeless 10 إنش، فرامل قرصية مزدوجة، تعليق، شاشة LED وتحكّم عبر تطبيق Tuya — دراجة التنقّل اليومية المثالية، متّصلة وموثوقة."
-    },
-    "features": {
-      "fr": [
-        "Moteur brushless 800W",
-        "Batterie 48V 15Ah",
-        "Pneus tubeless 10 pouces",
-        "Double frein à disque",
-        "Contrôle via app Tuya",
-        "Écran LED · suspension · pliable"
-      ],
-      "ar": [
-        "محرّك brushless 800 واط",
-        "بطارية 48 فولت 15 أمبير",
-        "عجلات tubeless 10 إنش",
-        "فرامل قرصية مزدوجة",
-        "تحكّم عبر تطبيق Tuya",
-        "شاشة LED · تعليق · قابلة للطي"
-      ]
-    },
-    "images": [
-      "/img/kepow-max-front-1200.webp",
-      "/img/kepow-max-1-1200.webp",
-      "/img/kepow-max-2-1200.webp",
-      "/img/kepow-max-3-1200.webp",
-      "/img/kepow-max-4-1200.webp"
-    ]
+    }
   },
   {
     "category_label": {
