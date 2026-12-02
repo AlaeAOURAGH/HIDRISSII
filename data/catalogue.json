@@ -831,6 +831,54 @@
     ]
   },
   {
+    "name": "MAX WHEEL GT4",
+    "price": 4700,
+    "in_stock": false,
+    "images": [
+      "/img/max-wheel-gt4-front-1200.webp",
+      "/img/max-wheel-gt4-1-1200.webp",
+      "/img/max-wheel-gt4-2-1200.webp",
+      "/img/max-wheel-gt4-3-1200.webp",
+      "/img/max-wheel-gt4-8-1200.webp",
+      "/img/max-wheel-gt4-9-1200.webp",
+      "/img/max-wheel-gt4-10-1200.webp"
+    ],
+    "brand": "MAX WHEEL",
+    "category": "perf",
+    "power": "2×1000W",
+    "speed": "55 km/h",
+    "range": "50-60 km",
+    "short_desc": {
+      "fr": "Double moteur 2000W, double suspension hydraulique et gros pneus crantés 11 pouces. Performance brute.",
+      "ar": "محرّكان 2000 واط، تعليق هيدروليكي مزدوج وعجلات مسننة 11 إنش. أداء خام."
+    },
+    "desc": {
+      "fr": "La MAX WHEEL GT4 est conçue pour ceux qui veulent tout : ses deux moteurs de 1000W délivrent 2000W de puissance combinée pour atteindre 55 km/h et grimper les pentes les plus raides. Sa batterie 48V 20Ah assure 50 à 60 km d'autonomie. Double suspension hydraulique à bras oscillant, freins à disque avant/arrière, gros pneus tout-terrain de 11 pouces et bandeau LED — elle ne recule devant rien.",
+      "ar": "MAX WHEEL GT4 مصمّمة لمن يريد كل شيء: محرّكاها بقوة 1000 واط يوفّران 2000 واط مجمّعة للوصول إلى 55 كلم/س وتسلّق أشدّ المنحدرات. بطاريتها 48 فولت 20 أمبير تضمن مدى 50 إلى 60 كلم. تعليق هيدروليكي مزدوج بذراع متأرجح، فرامل قرصية أمامية/خلفية، عجلات كبيرة 11 إنش لكل الطرقات وشريط LED — لا تتراجع أمام أي شيء."
+    },
+    "features": {
+      "fr": [
+        "Double moteur 2×1000W",
+        "Batterie 48V 20Ah",
+        "Double suspension hydraulique",
+        "Freins à disque av/ar",
+        "Pneus tout-terrain 11 pouces",
+        "Bandeau LED · clignotants · pliable"
+      ],
+      "ar": [
+        "محرّكان 2×1000 واط",
+        "بطارية 48 فولت 20 أمبير",
+        "تعليق هيدروليكي مزدوج",
+        "فرامل قرصية أمامية/خلفية",
+        "عجلات 11 إنش لكل الطرقات",
+        "شريط LED · إشارات انعطاف · قابلة للطي"
+      ]
+    },
+    "badge": {
+      "fr": "Double suspension",
+      "ar": "تعليق مزدوج"
+    },
+    "id": "max-wheel-gt4",
     "category_label": {
       "fr": "Tout-terrain",
       "ar": "كل الطرقات"
@@ -922,55 +970,7 @@
         "w": 1200,
         "h": 1600
       }
-    },
-    "id": "max-wheel-gt4",
-    "name": "MAX WHEEL GT4",
-    "category": "perf",
-    "brand": "MAX WHEEL",
-    "price": 4700,
-    "in_stock": true,
-    "power": "2×1000W",
-    "speed": "55 km/h",
-    "range": "50-60 km",
-    "badge": {
-      "fr": "Double suspension",
-      "ar": "تعليق مزدوج"
-    },
-    "short_desc": {
-      "fr": "Double moteur 2000W, double suspension hydraulique et gros pneus crantés 11 pouces. Performance brute.",
-      "ar": "محرّكان 2000 واط، تعليق هيدروليكي مزدوج وعجلات مسننة 11 إنش. أداء خام."
-    },
-    "desc": {
-      "fr": "La MAX WHEEL GT4 est conçue pour ceux qui veulent tout : ses deux moteurs de 1000W délivrent 2000W de puissance combinée pour atteindre 55 km/h et grimper les pentes les plus raides. Sa batterie 48V 20Ah assure 50 à 60 km d'autonomie. Double suspension hydraulique à bras oscillant, freins à disque avant/arrière, gros pneus tout-terrain de 11 pouces et bandeau LED — elle ne recule devant rien.",
-      "ar": "MAX WHEEL GT4 مصمّمة لمن يريد كل شيء: محرّكاها بقوة 1000 واط يوفّران 2000 واط مجمّعة للوصول إلى 55 كلم/س وتسلّق أشدّ المنحدرات. بطاريتها 48 فولت 20 أمبير تضمن مدى 50 إلى 60 كلم. تعليق هيدروليكي مزدوج بذراع متأرجح، فرامل قرصية أمامية/خلفية، عجلات كبيرة 11 إنش لكل الطرقات وشريط LED — لا تتراجع أمام أي شيء."
-    },
-    "features": {
-      "fr": [
-        "Double moteur 2×1000W",
-        "Batterie 48V 20Ah",
-        "Double suspension hydraulique",
-        "Freins à disque av/ar",
-        "Pneus tout-terrain 11 pouces",
-        "Bandeau LED · clignotants · pliable"
-      ],
-      "ar": [
-        "محرّكان 2×1000 واط",
-        "بطارية 48 فولت 20 أمبير",
-        "تعليق هيدروليكي مزدوج",
-        "فرامل قرصية أمامية/خلفية",
-        "عجلات 11 إنش لكل الطرقات",
-        "شريط LED · إشارات انعطاف · قابلة للطي"
-      ]
-    },
-    "images": [
-      "/img/max-wheel-gt4-front-1200.webp",
-      "/img/max-wheel-gt4-1-1200.webp",
-      "/img/max-wheel-gt4-2-1200.webp",
-      "/img/max-wheel-gt4-3-1200.webp",
-      "/img/max-wheel-gt4-8-1200.webp",
-      "/img/max-wheel-gt4-9-1200.webp",
-      "/img/max-wheel-gt4-10-1200.webp"
-    ]
+    }
   },
   {
     "name": "AVIATOR",
