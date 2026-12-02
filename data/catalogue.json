@@ -1343,6 +1343,51 @@
     }
   },
   {
+    "name": "ODYS",
+    "price": 2490,
+    "in_stock": false,
+    "images": [
+      "/img/odys-1-1200.webp",
+      "/img/odys-2-1200.webp",
+      "/img/odys-3-1200.webp",
+      "/img/odys-4-1200.webp"
+    ],
+    "brand": "ODYS",
+    "category": "city",
+    "power": "350W",
+    "speed": "20 km/h",
+    "range": "20-30 km",
+    "short_desc": {
+      "fr": "Design épuré noir mat et accents cyan. Moteur 350W, pneus 10 pouces et autonomie 20-30 km. Citadine légère.",
+      "ar": "تصميم أسود مطفي أنيق ولمسات سماوية. محرّك 350 واط، عجلات 10 إنش ومدى 20-30 كلم. دراجة حضرية خفيفة."
+    },
+    "desc": {
+      "fr": "L'ODYS est une trottinette urbaine au design minimaliste noir mat, rehaussée d'accents cyan sur les roues et le câblage. Son moteur 350W (700W en pic) atteint 20 km/h, avec 20 à 30 km d'autonomie grâce à sa batterie 36V 10,2Ah. Pneus 10 pouces, charge max 100 kg, écran LED et mécanisme pliable — légère et stylée pour la ville.",
+      "ar": "ODYS دراجة حضرية بتصميم minimal أسود مطفي مع لمسات سماوية على العجلات والكابلات. محرّكها 350 واط (700 واط في الذروة) يصل إلى 20 كلم/س، مع مدى 20 إلى 30 كلم ببطارية 36 فولت 10,2 أمبير. عجلات 10 إنش، حمولة قصوى 100 كلغ، شاشة LED وآلية طي — خفيفة وأنيقة للمدينة."
+    },
+    "features": {
+      "fr": [
+        "Marque ODYS",
+        "Moteur 350W (700W en pic)",
+        "Batterie 36V 10,2Ah",
+        "Pneus 10 pouces",
+        "Charge max 100 kg",
+        "Design noir mat · accents cyan · pliable"
+      ],
+      "ar": [
+        "ماركة ODYS",
+        "محرّك 350 واط (700 ذروة)",
+        "بطارية 36 فولت 10,2 أمبير",
+        "عجلات 10 إنش",
+        "حمولة قصوى 100 كلغ",
+        "أسود مطفي · لمسات سماوية · قابلة للطي"
+      ]
+    },
+    "badge": {
+      "fr": "ODYS",
+      "ar": "ODYS"
+    },
+    "id": "odys",
     "category_label": {
       "fr": "Urbain",
       "ar": "حضري"
@@ -1419,52 +1464,7 @@
         "w": 768,
         "h": 1024
       }
-    },
-    "id": "odys",
-    "name": "ODYS",
-    "category": "city",
-    "brand": "ODYS",
-    "price": 2490,
-    "in_stock": true,
-    "power": "350W",
-    "speed": "20 km/h",
-    "range": "20-30 km",
-    "badge": {
-      "fr": "ODYS",
-      "ar": "ODYS"
-    },
-    "short_desc": {
-      "fr": "Design épuré noir mat et accents cyan. Moteur 350W, pneus 10 pouces et autonomie 20-30 km. Citadine légère.",
-      "ar": "تصميم أسود مطفي أنيق ولمسات سماوية. محرّك 350 واط، عجلات 10 إنش ومدى 20-30 كلم. دراجة حضرية خفيفة."
-    },
-    "desc": {
-      "fr": "L'ODYS est une trottinette urbaine au design minimaliste noir mat, rehaussée d'accents cyan sur les roues et le câblage. Son moteur 350W (700W en pic) atteint 20 km/h, avec 20 à 30 km d'autonomie grâce à sa batterie 36V 10,2Ah. Pneus 10 pouces, charge max 100 kg, écran LED et mécanisme pliable — légère et stylée pour la ville.",
-      "ar": "ODYS دراجة حضرية بتصميم minimal أسود مطفي مع لمسات سماوية على العجلات والكابلات. محرّكها 350 واط (700 واط في الذروة) يصل إلى 20 كلم/س، مع مدى 20 إلى 30 كلم ببطارية 36 فولت 10,2 أمبير. عجلات 10 إنش، حمولة قصوى 100 كلغ، شاشة LED وآلية طي — خفيفة وأنيقة للمدينة."
-    },
-    "features": {
-      "fr": [
-        "Marque ODYS",
-        "Moteur 350W (700W en pic)",
-        "Batterie 36V 10,2Ah",
-        "Pneus 10 pouces",
-        "Charge max 100 kg",
-        "Design noir mat · accents cyan · pliable"
-      ],
-      "ar": [
-        "ماركة ODYS",
-        "محرّك 350 واط (700 ذروة)",
-        "بطارية 36 فولت 10,2 أمبير",
-        "عجلات 10 إنش",
-        "حمولة قصوى 100 كلغ",
-        "أسود مطفي · لمسات سماوية · قابلة للطي"
-      ]
-    },
-    "images": [
-      "/img/odys-1-1200.webp",
-      "/img/odys-2-1200.webp",
-      "/img/odys-3-1200.webp",
-      "/img/odys-4-1200.webp"
-    ]
+    }
   },
   {
     "category_label": {
