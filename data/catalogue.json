@@ -973,6 +973,51 @@
     ]
   },
   {
+    "name": "AVIATOR",
+    "price": 5990,
+    "in_stock": false,
+    "images": [
+      "/img/aviator-1-1200.webp",
+      "/img/aviator-2-1200.webp",
+      "/img/aviator-3-1200.webp",
+      "/img/aviator-4-1200.webp"
+    ],
+    "brand": "FAUVE",
+    "category": "perf",
+    "power": "2×1000W",
+    "speed": "70 km/h",
+    "range": "50-70 km",
+    "short_desc": {
+      "fr": "Double moteur 2000W, batterie 52V 21Ah et vitesse jusqu'à 70 km/h. La bête FAUVE tout-terrain.",
+      "ar": "محرّكان 2000 واط، بطارية 52 فولت 21 أمبير وسرعة حتى 70 كلم/س. وحش FAUVE لكل الطرقات."
+    },
+    "desc": {
+      "fr": "L'AVIATOR de FAUVE est une trottinette tout-terrain haute performance. Ses deux moteurs de 1000W délivrent 2000W de puissance combinée pour atteindre 70 km/h, tandis que sa batterie lithium 52V 21Ah assure 50 à 70 km d'autonomie. Double suspension, freins à disque avant/arrière, gros pneus tout-terrain de 10 pouces, bandeau LED vert et sac de rangement — conçue pour dominer la route comme les chemins difficiles.",
+      "ar": "AVIATOR من FAUVE دراجة عالية الأداء لكل الطرقات. محرّكاها بقوة 1000 واط يوفّران 2000 واط مجمّعة للوصول إلى 70 كلم/س، بينما بطاريتها ليثيوم 52 فولت 21 أمبير تضمن مدى 50 إلى 70 كلم. تعليق مزدوج، فرامل قرصية أمامية/خلفية، عجلات كبيرة 10 إنش لكل الطرقات، شريط LED أخضر وحقيبة تخزين — للطرق والمسارات الصعبة."
+    },
+    "features": {
+      "fr": [
+        "Marque FAUVE",
+        "Double moteur 2×1000W",
+        "Batterie 52V 21Ah",
+        "Pneus tout-terrain 10 pouces",
+        "Double suspension · freins à disque av/ar",
+        "Bandeau LED · sac de rangement · pliable · charge 4-5h"
+      ],
+      "ar": [
+        "ماركة FAUVE",
+        "محرّكان 2×1000 واط",
+        "بطارية 52 فولت 21 أمبير",
+        "عجلات 10 إنش لكل الطرقات",
+        "تعليق مزدوج · فرامل قرصية أمامية/خلفية",
+        "شريط LED · حقيبة تخزين · قابلة للطي · شحن 4-5 ساعات"
+      ]
+    },
+    "badge": {
+      "fr": "FAUVE",
+      "ar": "FAUVE"
+    },
+    "id": "aviator",
     "category_label": {
       "fr": "Tout-terrain",
       "ar": "كل الطرقات"
@@ -1046,52 +1091,7 @@
         "w": 768,
         "h": 1024
       }
-    },
-    "id": "aviator",
-    "name": "AVIATOR",
-    "category": "perf",
-    "brand": "FAUVE",
-    "price": 5990,
-    "in_stock": true,
-    "power": "2×1000W",
-    "speed": "70 km/h",
-    "range": "50-70 km",
-    "badge": {
-      "fr": "FAUVE",
-      "ar": "FAUVE"
-    },
-    "short_desc": {
-      "fr": "Double moteur 2000W, batterie 52V 21Ah et vitesse jusqu'à 70 km/h. La bête FAUVE tout-terrain.",
-      "ar": "محرّكان 2000 واط، بطارية 52 فولت 21 أمبير وسرعة حتى 70 كلم/س. وحش FAUVE لكل الطرقات."
-    },
-    "desc": {
-      "fr": "L'AVIATOR de FAUVE est une trottinette tout-terrain haute performance. Ses deux moteurs de 1000W délivrent 2000W de puissance combinée pour atteindre 70 km/h, tandis que sa batterie lithium 52V 21Ah assure 50 à 70 km d'autonomie. Double suspension, freins à disque avant/arrière, gros pneus tout-terrain de 10 pouces, bandeau LED vert et sac de rangement — conçue pour dominer la route comme les chemins difficiles.",
-      "ar": "AVIATOR من FAUVE دراجة عالية الأداء لكل الطرقات. محرّكاها بقوة 1000 واط يوفّران 2000 واط مجمّعة للوصول إلى 70 كلم/س، بينما بطاريتها ليثيوم 52 فولت 21 أمبير تضمن مدى 50 إلى 70 كلم. تعليق مزدوج، فرامل قرصية أمامية/خلفية، عجلات كبيرة 10 إنش لكل الطرقات، شريط LED أخضر وحقيبة تخزين — للطرق والمسارات الصعبة."
-    },
-    "features": {
-      "fr": [
-        "Marque FAUVE",
-        "Double moteur 2×1000W",
-        "Batterie 52V 21Ah",
-        "Pneus tout-terrain 10 pouces",
-        "Double suspension · freins à disque av/ar",
-        "Bandeau LED · sac de rangement · pliable · charge 4-5h"
-      ],
-      "ar": [
-        "ماركة FAUVE",
-        "محرّكان 2×1000 واط",
-        "بطارية 52 فولت 21 أمبير",
-        "عجلات 10 إنش لكل الطرقات",
-        "تعليق مزدوج · فرامل قرصية أمامية/خلفية",
-        "شريط LED · حقيبة تخزين · قابلة للطي · شحن 4-5 ساعات"
-      ]
-    },
-    "images": [
-      "/img/aviator-1-1200.webp",
-      "/img/aviator-2-1200.webp",
-      "/img/aviator-3-1200.webp",
-      "/img/aviator-4-1200.webp"
-    ]
+    }
   },
   {
     "category_label": {
