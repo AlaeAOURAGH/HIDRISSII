@@ -1467,6 +1467,51 @@
     }
   },
   {
+    "name": "ATHRUM CITY",
+    "price": 2500,
+    "in_stock": false,
+    "images": [
+      "/img/athrum-city-front-1200.webp",
+      "/img/athrum-city-1-1200.webp",
+      "/img/athrum-city-2-1200.webp",
+      "/img/athrum-city-3-1200.webp"
+    ],
+    "brand": "ATHRUM",
+    "category": "city",
+    "power": "350W",
+    "speed": "25 km/h",
+    "range": "25-30 km",
+    "short_desc": {
+      "fr": "Design épuré et touches turquoise. Moteur 350W, légère et pliable. Le style au quotidien.",
+      "ar": "تصميم أنيق ولمسات فيروزية. محرّك 350 واط، خفيفة وقابلة للطي. الأناقة كل يوم."
+    },
+    "desc": {
+      "fr": "L'ATHRUM CITY habille la trottinette urbaine de touches turquoise et d'un design épuré. Moteur 350W, batterie 36V 10,4Ah, 25 km/h et jusqu'à 30 km d'autonomie. Pneus 8,5 pouces, frein à disque et électronique, écran LED — légère, pliable et stylée pour la ville.",
+      "ar": "تكسو ATHRUM CITY الدراجة الحضرية بلمسات فيروزية وتصميم أنيق. محرّك 350 واط، بطارية 36 فولت 10,4 أمبير، 25 كلم/س ومدى يصل إلى 30 كلم. عجلات 8,5 إنش، فرامل قرصية وإلكترونية، شاشة LED — خفيفة وقابلة للطي وأنيقة للمدينة."
+    },
+    "features": {
+      "fr": [
+        "Moteur 350W",
+        "Batterie 36V 10,4Ah",
+        "Pneus 8,5 pouces",
+        "Frein à disque + électronique",
+        "Touches turquoise · écran LED",
+        "Légère · pliable"
+      ],
+      "ar": [
+        "محرّك 350 واط",
+        "بطارية 36 فولت 10,4 أمبير",
+        "عجلات 8,5 إنش",
+        "فرامل قرصية + إلكترونية",
+        "لمسات فيروزية · شاشة LED",
+        "خفيفة · قابلة للطي"
+      ]
+    },
+    "badge": {
+      "fr": "Touches turquoise",
+      "ar": "لمسات فيروزية"
+    },
+    "id": "athrum-city",
     "category_label": {
       "fr": "Urbain",
       "ar": "حضري"
@@ -1540,51 +1585,6 @@
         "w": 1200,
         "h": 1600
       }
-    },
-    "id": "athrum-city",
-    "name": "ATHRUM CITY",
-    "category": "city",
-    "brand": "ATHRUM",
-    "price": 2500,
-    "in_stock": true,
-    "power": "350W",
-    "speed": "25 km/h",
-    "range": "25-30 km",
-    "badge": {
-      "fr": "Touches turquoise",
-      "ar": "لمسات فيروزية"
-    },
-    "short_desc": {
-      "fr": "Design épuré et touches turquoise. Moteur 350W, légère et pliable. Le style au quotidien.",
-      "ar": "تصميم أنيق ولمسات فيروزية. محرّك 350 واط، خفيفة وقابلة للطي. الأناقة كل يوم."
-    },
-    "desc": {
-      "fr": "L'ATHRUM CITY habille la trottinette urbaine de touches turquoise et d'un design épuré. Moteur 350W, batterie 36V 10,4Ah, 25 km/h et jusqu'à 30 km d'autonomie. Pneus 8,5 pouces, frein à disque et électronique, écran LED — légère, pliable et stylée pour la ville.",
-      "ar": "تكسو ATHRUM CITY الدراجة الحضرية بلمسات فيروزية وتصميم أنيق. محرّك 350 واط، بطارية 36 فولت 10,4 أمبير، 25 كلم/س ومدى يصل إلى 30 كلم. عجلات 8,5 إنش، فرامل قرصية وإلكترونية، شاشة LED — خفيفة وقابلة للطي وأنيقة للمدينة."
-    },
-    "features": {
-      "fr": [
-        "Moteur 350W",
-        "Batterie 36V 10,4Ah",
-        "Pneus 8,5 pouces",
-        "Frein à disque + électronique",
-        "Touches turquoise · écran LED",
-        "Légère · pliable"
-      ],
-      "ar": [
-        "محرّك 350 واط",
-        "بطارية 36 فولت 10,4 أمبير",
-        "عجلات 8,5 إنش",
-        "فرامل قرصية + إلكترونية",
-        "لمسات فيروزية · شاشة LED",
-        "خفيفة · قابلة للطي"
-      ]
-    },
-    "images": [
-      "/img/athrum-city-front-1200.webp",
-      "/img/athrum-city-1-1200.webp",
-      "/img/athrum-city-2-1200.webp",
-      "/img/athrum-city-3-1200.webp"
-    ]
+    }
   }
 ]
