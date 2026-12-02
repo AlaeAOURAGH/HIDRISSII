@@ -454,6 +454,52 @@
     }
   },
   {
+    "name": "Bison GT 1000W",
+    "price": 5000,
+    "in_stock": true,
+    "images": [
+      "/img/bison-gt-1000w-front-1200.webp",
+      "/img/bison-gt-1000w-1-1200.webp",
+      "/img/bison-gt-1000w-2-1200.webp",
+      "/img/bison-gt-1000w-3-1200.webp",
+      "/img/bison-gt-1000w-4-1200.webp"
+    ],
+    "brand": "EcoXtrem",
+    "category": "perf",
+    "power": "1000W",
+    "speed": "20-50 km/h",
+    "range": "40 km",
+    "short_desc": {
+      "fr": "Trottinette Ecoxtrem 1000W, batterie 48V 13Ah et 3 modes de vitesse. Polyvalente et endurante.",
+      "ar": "دراجة Ecoxtrem بقوة 1000 واط، بطارية 48 فولت 13 أمبير و3 أوضاع للسرعة. متعددة الاستخدام وقوية التحمّل."
+    },
+    "desc": {
+      "fr": "La Bison GT signée Ecoxtrem embarque un moteur 1000W et une batterie lithium 48V 13Ah. Trois modes de vitesse — 20 km/h, 25 km/h (bridée) et jusqu'à 50 km/h (débridée, non garantie) — pour s'adapter à chaque trajet. Jusqu'à 40 km d'autonomie et une charge maximale de 120 kg.",
+      "ar": "تأتي Bison GT من Ecoxtrem بمحرّك 1000 واط وبطارية ليثيوم 48 فولت 13 أمبير. ثلاثة أوضاع للسرعة — 20 كلم/س، 25 كلم/س (مقيّدة) وحتى 50 كلم/س (غير مقيّدة، غير مضمونة) — لتتكيّف مع كل رحلة. مدى يصل إلى 40 كلم وحمولة قصوى تبلغ 120 كلغ."
+    },
+    "features": {
+      "fr": [
+        "Marque Ecoxtrem",
+        "Moteur 1000W · batterie lithium 48V 13Ah",
+        "3 modes : 20 / 25 / jusqu'à 50 km/h",
+        "Autonomie jusqu'à 40 km",
+        "Charge max. 120 kg · roues 10 pouces",
+        "Temps de charge 4-6h · 114×61×110 cm"
+      ],
+      "ar": [
+        "ماركة Ecoxtrem",
+        "محرّك 1000 واط · بطارية ليثيوم 48 فولت 13 أمبير",
+        "3 أوضاع: 20 / 25 / حتى 50 كلم/س",
+        "مدى يصل إلى 40 كلم",
+        "حمولة قصوى 120 كلغ · عجلات 10 إنش",
+        "وقت الشحن 4-6 ساعات · 114×61×110 سم"
+      ]
+    },
+    "badge": {
+      "fr": "3 modes de vitesse",
+      "ar": "3 أوضاع للسرعة"
+    },
+    "id": "bison-gt-1000w",
     "category_label": {
       "fr": "Ecoxtrem",
       "ar": "إيكوإكستريم"
@@ -533,53 +579,7 @@
         "w": 1200,
         "h": 1600
       }
-    },
-    "id": "bison-gt-1000w",
-    "name": "Bison GT 1000W",
-    "category": "perf",
-    "brand": "EcoXtrem",
-    "price": 5490,
-    "in_stock": false,
-    "power": "1000W",
-    "speed": "20-50 km/h",
-    "range": "40 km",
-    "badge": {
-      "fr": "3 modes de vitesse",
-      "ar": "3 أوضاع للسرعة"
-    },
-    "short_desc": {
-      "fr": "Trottinette Ecoxtrem 1000W, batterie 48V 13Ah et 3 modes de vitesse. Polyvalente et endurante.",
-      "ar": "دراجة Ecoxtrem بقوة 1000 واط، بطارية 48 فولت 13 أمبير و3 أوضاع للسرعة. متعددة الاستخدام وقوية التحمّل."
-    },
-    "desc": {
-      "fr": "La Bison GT signée Ecoxtrem embarque un moteur 1000W et une batterie lithium 48V 13Ah. Trois modes de vitesse — 20 km/h, 25 km/h (bridée) et jusqu'à 50 km/h (débridée, non garantie) — pour s'adapter à chaque trajet. Jusqu'à 40 km d'autonomie et une charge maximale de 120 kg.",
-      "ar": "تأتي Bison GT من Ecoxtrem بمحرّك 1000 واط وبطارية ليثيوم 48 فولت 13 أمبير. ثلاثة أوضاع للسرعة — 20 كلم/س، 25 كلم/س (مقيّدة) وحتى 50 كلم/س (غير مقيّدة، غير مضمونة) — لتتكيّف مع كل رحلة. مدى يصل إلى 40 كلم وحمولة قصوى تبلغ 120 كلغ."
-    },
-    "features": {
-      "fr": [
-        "Marque Ecoxtrem",
-        "Moteur 1000W · batterie lithium 48V 13Ah",
-        "3 modes : 20 / 25 / jusqu'à 50 km/h",
-        "Autonomie jusqu'à 40 km",
-        "Charge max. 120 kg · roues 10 pouces",
-        "Temps de charge 4-6h · 114×61×110 cm"
-      ],
-      "ar": [
-        "ماركة Ecoxtrem",
-        "محرّك 1000 واط · بطارية ليثيوم 48 فولت 13 أمبير",
-        "3 أوضاع: 20 / 25 / حتى 50 كلم/س",
-        "مدى يصل إلى 40 كلم",
-        "حمولة قصوى 120 كلغ · عجلات 10 إنش",
-        "وقت الشحن 4-6 ساعات · 114×61×110 سم"
-      ]
-    },
-    "images": [
-      "/img/bison-gt-1000w-front-1200.webp",
-      "/img/bison-gt-1000w-1-1200.webp",
-      "/img/bison-gt-1000w-2-1200.webp",
-      "/img/bison-gt-1000w-3-1200.webp",
-      "/img/bison-gt-1000w-4-1200.webp"
-    ]
+    }
   },
   {
     "category_label": {
