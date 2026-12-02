@@ -582,6 +582,53 @@
     }
   },
   {
+    "name": "ARMORED ONE M41",
+    "price": 6790,
+    "in_stock": false,
+    "images": [
+      "/img/armored-one-m41-1-1200.webp",
+      "/img/armored-one-m41-2-1200.webp",
+      "/img/armored-one-m41-3-1200.webp",
+      "/img/armored-one-m41-4-1200.webp",
+      "/img/armored-one-m41-5-1200.webp",
+      "/img/armored-one-m41-6-1200.webp"
+    ],
+    "brand": "EcoXtrem",
+    "category": "perf",
+    "power": "1000W",
+    "speed": "55 km/h",
+    "range": "40-65 km",
+    "short_desc": {
+      "fr": "ARMORED ONE M41 — EcoXtrem Urban Mobility. Moteur 1000W, batterie 52V 22Ah et pneus 11 pouces.",
+      "ar": "ARMORED ONE M41 — EcoXtrem Urban Mobility. محرّك 1000 واط، بطارية 52 فولت 22 أمبير وعجلات 11 إنش."
+    },
+    "desc": {
+      "fr": "L'ARMORED ONE M41 d'EcoXtrem Urban Mobility est une trottinette haute performance. Son moteur 1000W et sa batterie lithium 52V 22Ah offrent jusqu'à 55 km/h et 40 à 65 km d'autonomie. Pneus 11 pouces, freins à disque avant et arrière, suspension renforcée et bandeaux LED — conçue pour la ville comme les chemins difficiles.",
+      "ar": "ARMORED ONE M41 من EcoXtrem Urban Mobility دراجة عالية الأداء. محرّكها 1000 واط وبطاريتها ليثيوم 52 فولت 22 أمبير يوفّران حتى 55 كلم/س ومدى 40 إلى 65 كلم. عجلات 11 إنش، فرامل قرصية أمامية وخلفية، تعليق معزّز وشرائط LED — للمدينة والمسارات الصعبة."
+    },
+    "features": {
+      "fr": [
+        "Marque EcoXtrem",
+        "Moteur 1000W · batterie 52V 22Ah",
+        "Pneus tout-terrain 11 pouces",
+        "Freins à disque av/ar",
+        "Suspension renforcée",
+        "Bandeaux LED · écran LCD"
+      ],
+      "ar": [
+        "ماركة EcoXtrem",
+        "محرّك 1000 واط · بطارية 52 فولت 22 أمبير",
+        "عجلات 11 إنش للطرق الوعرة",
+        "فرامل قرصية أمامية/خلفية",
+        "تعليق معزّز",
+        "شرائط LED · شاشة LCD"
+      ]
+    },
+    "badge": {
+      "fr": "EcoXtrem",
+      "ar": "EcoXtrem"
+    },
+    "id": "armored-one-m41",
     "category_label": {
       "fr": "Urban Mobility",
       "ar": "التنقل الحضري"
@@ -667,54 +714,7 @@
         "w": 768,
         "h": 1024
       }
-    },
-    "id": "armored-one-m41",
-    "name": "ARMORED ONE M41",
-    "category": "perf",
-    "brand": "EcoXtrem",
-    "price": 6790,
-    "in_stock": true,
-    "power": "1000W",
-    "speed": "55 km/h",
-    "range": "40-65 km",
-    "badge": {
-      "fr": "EcoXtrem",
-      "ar": "EcoXtrem"
-    },
-    "short_desc": {
-      "fr": "ARMORED ONE M41 — EcoXtrem Urban Mobility. Moteur 1000W, batterie 52V 22Ah et pneus 11 pouces.",
-      "ar": "ARMORED ONE M41 — EcoXtrem Urban Mobility. محرّك 1000 واط، بطارية 52 فولت 22 أمبير وعجلات 11 إنش."
-    },
-    "desc": {
-      "fr": "L'ARMORED ONE M41 d'EcoXtrem Urban Mobility est une trottinette haute performance. Son moteur 1000W et sa batterie lithium 52V 22Ah offrent jusqu'à 55 km/h et 40 à 65 km d'autonomie. Pneus 11 pouces, freins à disque avant et arrière, suspension renforcée et bandeaux LED — conçue pour la ville comme les chemins difficiles.",
-      "ar": "ARMORED ONE M41 من EcoXtrem Urban Mobility دراجة عالية الأداء. محرّكها 1000 واط وبطاريتها ليثيوم 52 فولت 22 أمبير يوفّران حتى 55 كلم/س ومدى 40 إلى 65 كلم. عجلات 11 إنش، فرامل قرصية أمامية وخلفية، تعليق معزّز وشرائط LED — للمدينة والمسارات الصعبة."
-    },
-    "features": {
-      "fr": [
-        "Marque EcoXtrem",
-        "Moteur 1000W · batterie 52V 22Ah",
-        "Pneus tout-terrain 11 pouces",
-        "Freins à disque av/ar",
-        "Suspension renforcée",
-        "Bandeaux LED · écran LCD"
-      ],
-      "ar": [
-        "ماركة EcoXtrem",
-        "محرّك 1000 واط · بطارية 52 فولت 22 أمبير",
-        "عجلات 11 إنش للطرق الوعرة",
-        "فرامل قرصية أمامية/خلفية",
-        "تعليق معزّز",
-        "شرائط LED · شاشة LCD"
-      ]
-    },
-    "images": [
-      "/img/armored-one-m41-1-1200.webp",
-      "/img/armored-one-m41-2-1200.webp",
-      "/img/armored-one-m41-3-1200.webp",
-      "/img/armored-one-m41-4-1200.webp",
-      "/img/armored-one-m41-5-1200.webp",
-      "/img/armored-one-m41-6-1200.webp"
-    ]
+    }
   },
   {
     "category_label": {
