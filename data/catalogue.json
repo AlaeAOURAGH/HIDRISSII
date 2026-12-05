@@ -717,6 +717,50 @@
     }
   },
   {
+    "name": "DEIMOS",
+    "price": 6490,
+    "in_stock": false,
+    "images": [
+      "/img/deimos-1-1200.webp",
+      "/img/deimos-2-1200.webp",
+      "/img/deimos-3-1200.webp"
+    ],
+    "brand": "EcoXtrem",
+    "category": "perf",
+    "power": "2×1000W",
+    "speed": "60 km/h",
+    "range": "50-60 km",
+    "short_desc": {
+      "fr": "Double moteur 2WD, 48V 20Ah et 60 km/h. La puissance EcoXtrem tout-terrain.",
+      "ar": "محرّكان 2WD، 48 فولت 20 أمبير و60 كلم/س. قوة EcoXtrem لكل الطرقات."
+    },
+    "desc": {
+      "fr": "Le DEIMOS d'EcoXtrem est une trottinette tout-terrain 2WD haute performance. Ses deux moteurs de 1000W délivrent une puissance combinée jusqu'à 2000W pour atteindre 60 km/h, avec 50 à 60 km d'autonomie sur sa batterie 48V 20Ah. Pneus tout-terrain 10 pouces, double suspension, freins à disque, éclairage LED et application mobile — la puissance sans limites.",
+      "ar": "DEIMOS من EcoXtrem دراجة 2WD عالية الأداء لكل الطرقات. محرّكاها بقوة 1000 واط يوفّران حتى 2000 واط مجمّعة للوصول إلى 60 كلم/س، مع مدى 50 إلى 60 كلم ببطارية 48 فولت 20 أمبير. عجلات 10 إنش لكل الطرقات، تعليق مزدوج، فرامل قرصية، إضاءة LED وتطبيق جوال — قوة بلا حدود."
+    },
+    "features": {
+      "fr": [
+        "Marque EcoXtrem · 2WD",
+        "Double moteur 2×1000W",
+        "Batterie 48V 20Ah",
+        "Pneus tout-terrain 10 pouces",
+        "Double suspension · freins à disque",
+        "App mobile · éclairage LED · pliable"
+      ],
+      "ar": [
+        "ماركة EcoXtrem · 2WD",
+        "محرّكان 2×1000 واط",
+        "بطارية 48 فولت 20 أمبير",
+        "عجلات 10 إنش لكل الطرقات",
+        "تعليق مزدوج · فرامل قرصية",
+        "تطبيق جوال · إضاءة LED · قابلة للطي"
+      ]
+    },
+    "badge": {
+      "fr": "2WD EcoXtrem",
+      "ar": "2WD EcoXtrem"
+    },
+    "id": "deimos",
     "category_label": {
       "fr": "Tout-terrain",
       "ar": "كل الطرقات"
@@ -784,51 +828,7 @@
         "w": 768,
         "h": 1024
       }
-    },
-    "id": "deimos",
-    "name": "DEIMOS",
-    "category": "perf",
-    "brand": "EcoXtrem",
-    "price": 6490,
-    "in_stock": true,
-    "power": "2×1000W",
-    "speed": "60 km/h",
-    "range": "50-60 km",
-    "badge": {
-      "fr": "2WD EcoXtrem",
-      "ar": "2WD EcoXtrem"
-    },
-    "short_desc": {
-      "fr": "Double moteur 2WD, 48V 20Ah et 60 km/h. La puissance EcoXtrem tout-terrain.",
-      "ar": "محرّكان 2WD، 48 فولت 20 أمبير و60 كلم/س. قوة EcoXtrem لكل الطرقات."
-    },
-    "desc": {
-      "fr": "Le DEIMOS d'EcoXtrem est une trottinette tout-terrain 2WD haute performance. Ses deux moteurs de 1000W délivrent une puissance combinée jusqu'à 2000W pour atteindre 60 km/h, avec 50 à 60 km d'autonomie sur sa batterie 48V 20Ah. Pneus tout-terrain 10 pouces, double suspension, freins à disque, éclairage LED et application mobile — la puissance sans limites.",
-      "ar": "DEIMOS من EcoXtrem دراجة 2WD عالية الأداء لكل الطرقات. محرّكاها بقوة 1000 واط يوفّران حتى 2000 واط مجمّعة للوصول إلى 60 كلم/س، مع مدى 50 إلى 60 كلم ببطارية 48 فولت 20 أمبير. عجلات 10 إنش لكل الطرقات، تعليق مزدوج، فرامل قرصية، إضاءة LED وتطبيق جوال — قوة بلا حدود."
-    },
-    "features": {
-      "fr": [
-        "Marque EcoXtrem · 2WD",
-        "Double moteur 2×1000W",
-        "Batterie 48V 20Ah",
-        "Pneus tout-terrain 10 pouces",
-        "Double suspension · freins à disque",
-        "App mobile · éclairage LED · pliable"
-      ],
-      "ar": [
-        "ماركة EcoXtrem · 2WD",
-        "محرّكان 2×1000 واط",
-        "بطارية 48 فولت 20 أمبير",
-        "عجلات 10 إنش لكل الطرقات",
-        "تعليق مزدوج · فرامل قرصية",
-        "تطبيق جوال · إضاءة LED · قابلة للطي"
-      ]
-    },
-    "images": [
-      "/img/deimos-1-1200.webp",
-      "/img/deimos-2-1200.webp",
-      "/img/deimos-3-1200.webp"
-    ]
+    }
   },
   {
     "name": "MAX WHEEL GT4",
