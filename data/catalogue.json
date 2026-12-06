@@ -1637,5 +1637,31 @@
     "features": null,
     "badge": null,
     "id": "3d20827d-27f6-4adf-a07b-fc1183d7ed58"
+  },
+  {
+    "name": "SOFLOW",
+    "price": 3200,
+    "in_stock": true,
+    "images": [
+      "/uploads/9918c640-0a84-4783-b753-98cb94e4d6cc.jpg",
+      "/uploads/9918c640-0a84-4783-b753-98cb94e4d6cc.jpg",
+      "/uploads/9918c640-0a84-4783-b753-98cb94e4d6cc.jpg"
+    ],
+    "brand": "So3 GEN 2",
+    "category": "city",
+    "power": "350w",
+    "speed": "25km",
+    "range": "30km",
+    "short_desc": {
+      "fr": "une autre sensation de bouger",
+      "ar": "احساس اخر للحركة"
+    },
+    "desc": {
+      "fr": "",
+      "ar": ""
+    },
+    "features": null,
+    "badge": null,
+    "id": "370674c3-79c8-43ba-b18a-ee6822093b0a"
   }
 ]
