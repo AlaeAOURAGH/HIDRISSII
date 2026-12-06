@@ -103,6 +103,16 @@ const shelf = (id, title, items, lang, more) => items.length ? `
 // Lifestyle photos for the "shop by use" tiles; other collections fall back to a model photo.
 const COLLECTION_PHOTOS = { performance: 'ride-coast', urban: 'city-tram', longRange: 'desert-road', lightweight: 'fold-backpack', value: 'fold-backpack' };
 
+// Category photos for accessories (acc-other has none and falls back to a product photo).
+const ACC_PHOTOS = { 'acc-helmet': 'helmet', 'acc-safety': 'safety', 'acc-parts': 'parts', 'acc-tires': 'tires', 'acc-charge': 'charge', 'acc-lock': 'lock', 'acc-bags': 'bags' };
+const accPhoto = c => ACC_PHOTOS[c] ? `<img src="/assets/deco/acc-${ACC_PHOTOS[c]}-480.webp" width="480" height="480" alt="" loading="lazy" decoding="async">` : '';
+// Before any accessory is listed: one tile per category, each opening a WhatsApp request for it.
+function accRequestTiles(s) {
+  const L = t(s.lang), M = L.m;
+  return `<ul class="acc-req">${ACC_CATS.filter(c => ACC_PHOTOS[c]).map(c => `<li><a href="${esc(s.waLink(M.accAsk + ' : ' + L.cats[c]))}" target="_blank" rel="noopener"><span class="acc-req-img">${accPhoto(c)}</span><b>${esc(L.cats[c])}</b><small>${I.wa} ${esc(M.accAsk)}</small></a></li>`).join('')}</ul>`;
+}
+const banner = kind => `<div class="wrap"><div class="shop-banner"><img src="/assets/deco/banner-${kind}-2064.webp" srcset="/assets/deco/banner-${kind}-1032.webp 1032w, /assets/deco/banner-${kind}-2064.webp 2064w" sizes="(min-width: 1320px) 1272px, 100vw" width="2064" height="512" alt="" decoding="async"></div></div>`;
+
 export function home(s) {
   const L = t(s.lang), M = L.m, lang = s.lang, P = s.products;
   const ranked = query(P, { kind: 'scooter', sort: 'recommended', pageSize: 999 }).all;
@@ -122,7 +132,7 @@ export function home(s) {
   return `
 <section class="wrap home-top" aria-labelledby="hero-title">
   <div class="hero">
-    <img class="hero-img" src="/assets/deco/hero-night-1376.webp" srcset="/assets/deco/hero-night-640.webp 640w, /assets/deco/hero-night-1376.webp 1376w" sizes="(min-width: 1024px) 66vw, 100vw" width="1376" height="768" alt="" fetchpriority="high" decoding="async">
+    <picture><source media="(max-width: 767px)" srcset="/assets/deco/hero-night-m-800.webp" width="800" height="993"><img class="hero-img" src="/assets/deco/hero-night-1376.webp" srcset="/assets/deco/hero-night-640.webp 640w, /assets/deco/hero-night-1376.webp 1376w" sizes="(min-width: 1024px) 66vw, 100vw" width="1376" height="768" alt="" fetchpriority="high" decoding="async"></picture>
     <div class="hero-text">
       <p class="hero-kicker">${esc(M.heroKicker)}</p>
       <h1 id="hero-title" class="hero-title">${esc(M.heroTitle)}</h1>
@@ -197,9 +207,11 @@ export function catalog(s) {
   const base = isAcc ? M.accTitle : q.kind === 'all' ? M.allResults : M.catTitle;
   const title = q.collection !== 'all' && L.collections[q.collection] ? L.collections[q.collection][0] : q.category !== 'all' ? L.cats[q.category] : base;
   const trail = [isAcc ? [M.accessories, accHref()] : [L.nav.shop, shopHref()]]; if (title !== base) trail.push([title]);
-  if (noAcc) return `${crumbs(L, trail)}<section class="wrap page-pad acc-soon" aria-labelledby="shop-title"><h1 id="shop-title" class="h1">${esc(M.accTitle)}</h1><p class="muted">${esc(M.accLead)}</p><div class="empty"><span class="empty-mark">${I.tool}</span><h2 class="h3">${esc(M.accEmpty)}</h2><p class="muted">${esc(M.accEmptyHint)}</p><a class="btn btn-wa" href="${esc(s.waLink(M.accAsk))}" target="_blank" rel="noopener">${I.wa} ${esc(M.accAsk)}</a></div></section>`;
+  const top = q.kind === 'all' ? '' : banner(isAcc ? 'acc' : 'shop');
+  if (noAcc) return `${crumbs(L, trail)}${top}<section class="wrap page-pad acc-soon" aria-labelledby="shop-title"><h1 id="shop-title" class="h1">${esc(M.accTitle)}</h1><p class="muted">${esc(M.accLead)}</p><div class="empty"><span class="empty-mark">${I.tool}</span><h2 class="h3">${esc(M.accEmpty)}</h2><p class="muted">${esc(M.accEmptyHint)}</p><a class="btn btn-wa" href="${esc(s.waLink(M.accAsk))}" target="_blank" rel="noopener">${I.wa} ${esc(M.accAsk)}</a></div>${accRequestTiles(s)}</section>`;
   return `
 ${crumbs(L, trail)}
+${top}
 <section class="wrap shop" aria-labelledby="shop-title">
   <aside class="filters" id="filters" aria-label="${esc(L.catalog.filters)}">
     <div class="filters-head"><strong>${esc(L.catalog.filters)}</strong><button type="button" class="icon-btn" data-close-filters aria-label="${esc(L.nav.close)}">${I.close}</button></div>
@@ -516,10 +528,11 @@ function accessoriesBlock(s, accs, cats) {
   if (!accs.length) return `<section class="wrap block" aria-labelledby="acc-title">
   <div class="acc-banner"><span class="acc-ic">${I.tool}</span><div><h2 id="acc-title" class="h2">${esc(M.accTitle)}</h2><p>${esc(M.accLead)} ${esc(M.accEmpty)}</p></div>
   <a class="btn btn-wa" href="${esc(s.waLink(M.accAsk))}" target="_blank" rel="noopener">${I.wa} ${esc(M.accAsk)}</a></div>
+  ${accRequestTiles(s)}
 </section>`;
   return `<section class="wrap block" aria-labelledby="acc-title">
   <header class="block-head"><h2 id="acc-title" class="h2">${esc(M.accTitle)}</h2><a class="see-all" href="${accHref()}" data-nav>${esc(M.seeAll)} ${I.chev}</a></header>
-  ${cats.length > 1 ? `<ul class="acc-cats">${cats.map(c => { const n = accs.filter(p => p.category === c); return `<li><a href="${accHref({ cat: c })}" data-nav><span class="acc-cat-img">${pic(n[0].images[0], '', { sizes: '96px' })}</span><span><b>${esc(L.cats[c])}</b><small>${esc(M.items(n.length))}</small></span></a></li>`; }).join('')}</ul>` : ''}
+  ${cats.length > 1 ? `<ul class="acc-cats">${cats.map(c => { const n = accs.filter(p => p.category === c); return `<li><a href="${accHref({ cat: c })}" data-nav><span class="acc-cat-img">${accPhoto(c) || pic(n[0].images[0], '', { sizes: '96px' })}</span><span><b>${esc(L.cats[c])}</b><small>${esc(M.items(n.length))}</small></span></a></li>`; }).join('')}</ul>` : ''}
   <div class="shelf">${accs.slice(0, 10).map(p => card(p, lang)).join('')}</div>
 </section>`;
 }
