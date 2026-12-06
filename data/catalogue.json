@@ -1612,5 +1612,30 @@
     "features": null,
     "badge": null,
     "id": "9fbb13a0-28ea-4170-a4b8-641bcfba0393"
+  },
+  {
+    "name": "HONEY WHALE",
+    "price": 2300,
+    "in_stock": true,
+    "images": [
+      "/uploads/58d854f2-411b-41da-9e75-c3a5fcc643e4.jpg",
+      "/uploads/58d854f2-411b-41da-9e75-c3a5fcc643e4.jpg"
+    ],
+    "brand": "M2 PRO",
+    "category": "city",
+    "power": "500w",
+    "speed": "30km",
+    "range": "30km",
+    "short_desc": {
+      "fr": "N'ATTENDS PAS DEMAIN BOUGE MAINTENANT",
+      "ar": "لا تنتظر الغد تحرك الان"
+    },
+    "desc": {
+      "fr": "",
+      "ar": ""
+    },
+    "features": null,
+    "badge": null,
+    "id": "3d20827d-27f6-4adf-a07b-fc1183d7ed58"
   }
 ]
