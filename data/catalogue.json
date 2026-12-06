@@ -719,7 +719,7 @@
   {
     "name": "DEIMOS",
     "price": 6490,
-    "in_stock": false,
+    "in_stock": true,
     "images": [
       "/img/deimos-1-1200.webp",
       "/img/deimos-2-1200.webp",
