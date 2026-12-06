@@ -1,5 +1,68 @@
 [
   {
+    "name": "NXRIDE V20 Cross",
+    "price": 10600,
+    "in_stock": true,
+    "images": [
+      "/uploads/nxride-v20-cross-showroom.webp"
+    ],
+    "brand": "NXRIDE",
+    "category": "perf",
+    "short_desc": {
+      "fr": "Vélo électrique tout-terrain NXRIDE : pneus à crampons, fourche suspendue et selle style moto.",
+      "ar": "دراجة كهربائية للطرق الوعرة من NXRIDE: إطارات بنتوءات، شوكة بتعليق ومقعد بطابع الدراجة النارية."
+    },
+    "features": null,
+    "badge": {
+      "fr": "Nouveau",
+      "ar": "جديد"
+    },
+    "added_at": "2026-12-06",
+    "id": "nxride-v20-cross"
+  },
+  {
+    "name": "NXRIDE V20 Mini",
+    "price": 7990,
+    "in_stock": true,
+    "images": [
+      "/uploads/nxride-v20-mini-showroom.webp"
+    ],
+    "brand": "NXRIDE",
+    "category": "city",
+    "short_desc": {
+      "fr": "Vélo électrique compact NXRIDE au look rétro : gros pneus, suspension arrière et phare rond.",
+      "ar": "دراجة كهربائية مدمجة من NXRIDE بطابع كلاسيكي: إطارات عريضة، تعليق خلفي ومصباح دائري."
+    },
+    "features": null,
+    "badge": {
+      "fr": "Nouveau",
+      "ar": "جديد"
+    },
+    "added_at": "2026-12-06",
+    "id": "nxride-v20-mini"
+  },
+  {
+    "name": "CN Gacela Vigor 401",
+    "price": 0,
+    "in_stock": true,
+    "images": [
+      "/uploads/gacela-vigor-401-showroom.webp"
+    ],
+    "brand": "CN Gacela",
+    "category": "city",
+    "short_desc": {
+      "fr": "Scooter électrique CN Gacela Vigor 401 avec selle, dosseret et phare LED. Prix sur demande.",
+      "ar": "سكوتر كهربائي CN Gacela Vigor 401 بمقعد ومسند ظهر ومصباح LED. السعر عند الطلب."
+    },
+    "features": null,
+    "badge": {
+      "fr": "Nouveau",
+      "ar": "جديد"
+    },
+    "added_at": "2026-12-06",
+    "id": "cn-gacela-vigor-401"
+  },
+  {
     "name": "SMARTGYRO Rockway GT",
     "price": 5700,
     "in_stock": true,

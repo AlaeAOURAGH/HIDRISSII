@@ -61,9 +61,11 @@ export function normalizeProduct(p, index = 0) {
     category: p.category || (p.type === 'accessory' ? 'acc-other' : 'city'),
     compatible: String(p.compatible || '').trim(),
     categoryLabel: p.category_label || null,
-    price: Number(p.price) || 0,
+    price: Number(p.price) > 0 ? Number(p.price) : 0,
+    // No price yet (0 or empty in the CMS): shown as "price on request", never orderable.
+    onRequest: !(Number(p.price) > 0),
     oldPrice: Number(p.old_price) > Number(p.price) ? Number(p.old_price) : null,
-    inStock: p.in_stock !== false,
+    inStock: p.in_stock !== false && Number(p.price) > 0,
     condition: p.condition || null,
     featured: p.featured === true,
     addedAt: p.added_at ? Date.parse(p.added_at) || 0 : 0,
@@ -129,6 +131,7 @@ function matches(p, q, skip) {
   if (q.kind !== 'all' && p.kind !== q.kind) return false;
   if (skip !== 'category' && q.category !== 'all' && p.category !== q.category) return false;
   if (skip !== 'brands' && q.brands.length && !q.brands.includes(p.brand)) return false;
+  if (skip !== 'price' && (q.priceMin != null || q.priceMax != null) && p.onRequest) return false;
   if (skip !== 'price' && q.priceMin != null && p.price < q.priceMin) return false;
   if (skip !== 'price' && q.priceMax != null && p.price > q.priceMax) return false;
   if (q.inStockOnly && !p.inStock) return false;
@@ -152,8 +155,8 @@ const score = p => (p.inStock ? 1000 : 0) + (p.featured ? 300 : 0) + (p.badge ? 
 
 export const SORTS = {
   recommended: (a, b) => score(b) - score(a),
-  priceAsc: (a, b) => a.price - b.price || a.order - b.order,
-  priceDesc: (a, b) => b.price - a.price || a.order - b.order,
+  priceAsc: (a, b) => a.onRequest - b.onRequest || a.price - b.price || a.order - b.order,
+  priceDesc: (a, b) => a.onRequest - b.onRequest || b.price - a.price || a.order - b.order,
   newest: (a, b) => (b.addedAt - a.addedAt) || (Number(isUuid(b.id)) - Number(isUuid(a.id))) || a.order - b.order
 };
 // CMS-created entries get UUID references; the original 2026 catalogue used slugs.

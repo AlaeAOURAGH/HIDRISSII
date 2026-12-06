@@ -219,11 +219,13 @@ Object.assign(STRINGS.fr.m, {
   accessories: 'Accessoires', scooters: 'Trottinettes', accTitle: 'Accessoires & équipement', accShop: 'Voir les accessoires',
   accLead: 'Casques, pièces, chargeurs et équipements pour votre trottinette.', compatible: 'Compatible',
   accEmpty: 'Les accessoires arrivent bientôt.', accEmptyHint: 'Besoin d’une pièce ou d’un accessoire ? Demandez-nous sur WhatsApp, nous vous répondons rapidement.',
+  onRequest: 'Prix sur demande', askPrice: 'Demander le prix', onRequestHint: 'Contactez-nous pour le prix et la disponibilité.', addShort: 'Ajouter',
   accAsk: 'Demander un accessoire', allResults: 'Tous les produits', accFit: 'Accessoires compatibles', items: n => n + (n > 1 ? ' articles' : ' article')
 });
 Object.assign(STRINGS.ar.m, {
   accessories: 'الإكسسوارات', scooters: 'السكوترات', accTitle: 'الإكسسوارات والتجهيزات', accShop: 'تصفّح الإكسسوارات',
   accLead: 'خوذات، قطع غيار، شواحن وتجهيزات لسكوترك.', compatible: 'متوافق مع',
   accEmpty: 'الإكسسوارات قادمة قريباً.', accEmptyHint: 'تحتاج قطعة أو إكسسواراً؟ راسلنا على واتساب وسنجيبك بسرعة.',
+  onRequest: 'السعر عند الطلب', askPrice: 'اطلب السعر', onRequestHint: 'تواصل معنا لمعرفة السعر والتوفر.', addShort: 'أضف',
   accAsk: 'اطلب إكسسواراً', allResults: 'كل المنتجات', accFit: 'إكسسوارات متوافقة', items: n => n + ' منتج'
 });

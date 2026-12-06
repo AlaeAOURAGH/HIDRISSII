@@ -78,12 +78,12 @@ function setMeta() {
   document.documentElement.lang = S.lang; document.documentElement.dir = L().dir;
   const v = S.route.view, p = v === 'product' && S.byId.get(S.route.id);
   const base = 'HIDRISSI', site = 'https://www.hidrissi.com';
-  document.title = p ? `${p.name} — ${V.money(p.price, S.lang)} | ${base}`
+  document.title = p ? `${p.name} — ${p.onRequest ? STRINGS[S.lang].m.onRequest : V.money(p.price, S.lang)} | ${base}`
     : v === 'shop' && S.query.kind === 'accessory' ? `${L().m.accTitle} — ${L().m.accLead} | ${base}`
     : v === 'shop' ? `${L().catalog.title} — ${L().catalog.lead} | ${base}`
     : v === 'checkout' ? `${L().checkout.title} | ${base}`
     : v === 'done' ? `${L().done.title} | ${base}` : HOME_META.title;
-  const desc = p ? [text(p.shortDesc, S.lang), p.power, p.speed, p.range, V.money(p.price, S.lang)].filter(Boolean).join(' · ') : HOME_META.desc;
+  const desc = p ? [text(p.shortDesc, S.lang), p.power, p.speed, p.range, p.onRequest ? STRINGS[S.lang].m.onRequest : V.money(p.price, S.lang)].filter(Boolean).join(' · ') : HOME_META.desc;
   metaEl('meta[name="description"]', () => Object.assign(document.createElement('meta'), { name: 'description' })).content = desc;
   metaEl('link[rel="canonical"]', () => Object.assign(document.createElement('link'), { rel: 'canonical' })).href =
     site + (p ? V.productHref(p) : v === 'shop' ? (S.query.kind === 'accessory' ? '/?vue=accessoires' : '/?vue=boutique') : '/');

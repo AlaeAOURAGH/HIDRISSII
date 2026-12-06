@@ -214,7 +214,16 @@ fieldset { border: 0; min-width: 0; }
 .pcard-specs li { display: inline-flex; align-items: center; gap: 3px; white-space: nowrap; }
 .pcard-specs .i { width: 14px; height: 14px; color: var(--muted); }
 .pcard-foot { margin-top: auto; padding-top: 10px; display: grid; gap: 6px; }
-.pcard-foot .btn { position: relative; z-index: 1; }
+.pcard-foot .btn { position: relative; z-index: 1; min-width: 0; max-width: 100%; }
+.pcard-foot .btn span { overflow: hidden; text-overflow: ellipsis; }
+.pcard { container-type: inline-size; }
+.lbl-short { display: none; }
+@container (max-width: 200px) {
+  .pcard-foot .btn { gap: 6px; padding: 0 8px; }
+  .pcard-foot .lbl-long { display: none; }
+  .pcard-foot .lbl-short { display: inline; }
+}
+.price.on-request b { font-size: .8em; color: var(--gold-dark); }
 .pcard-ship { display: flex; align-items: center; gap: 5px; font-size: 12.5px; font-weight: 600; }
 .pcard-ship.ok { color: var(--ok); }
 .pcard-ship.no { color: var(--no); }

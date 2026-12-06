@@ -51,11 +51,11 @@ const graph = [
     '@type': 'Product', '@id': SITE + '/?modele=' + encodeURIComponent(p.id), name: p.name,
     description: (p.desc && p.desc.fr) || (p.shortDesc && p.shortDesc.fr) || `${p.name} — trottinette électrique ${p.brand}`,
     image: p.images.slice(0, 4).map(im => abs(im.src)), brand: { '@type': 'Brand', name: p.brand || 'HIDRISSI' },
-    offers: { '@type': 'Offer', priceCurrency: 'MAD', price: p.price, availability: 'https://schema.org/' + (p.inStock ? 'InStock' : 'OutOfStock'), url: SITE + '/?modele=' + encodeURIComponent(p.id), seller: { '@id': SITE + '/#store' } }
+    ...(p.onRequest ? {} : { offers: { '@type': 'Offer', priceCurrency: 'MAD', price: p.price, availability: 'https://schema.org/' + (p.inStock ? 'InStock' : 'OutOfStock'), url: SITE + '/?modele=' + encodeURIComponent(p.id), seller: { '@id': SITE + '/#store' } } })
   }))
 ];
 const jsonld = `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c')}</script>`;
-const noscript = `<noscript><section class="wrap page-pad"><h2>${esc(STRINGS.fr.catalog.title)}</h2><ul>${products.map(p => `<li><a href="/?modele=${encodeURIComponent(p.id)}">${esc(p.name)}</a> — ${p.inStock ? dh(p.price) + ' dh' : 'Rupture de stock'} · ${esc(p.power)} · ${esc(p.range)}</li>`).join('')}</ul><p>WhatsApp : +${esc(data.waNumberDefault || '212606555567')}</p></section></noscript>`;
+const noscript = `<noscript><section class="wrap page-pad"><h2>${esc(STRINGS.fr.catalog.title)}</h2><ul>${products.map(p => `<li><a href="/?modele=${encodeURIComponent(p.id)}">${esc(p.name)}</a> — ${p.inStock ? dh(p.price) + ' dh' : p.onRequest ? 'Prix sur demande' : 'Rupture de stock'} · ${esc(p.power)} · ${esc(p.range)}</li>`).join('')}</ul><p>WhatsApp : +${esc(data.waNumberDefault || '212606555567')}</p></section></noscript>`;
 
 const build = Date.now().toString(36);
 let html = await readFile(path.join(ROOT, 'store/index.template.html'), 'utf8');

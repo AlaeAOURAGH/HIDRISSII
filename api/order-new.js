@@ -28,7 +28,7 @@ module.exports = async (req, res) => {
     if (!it || typeof it !== 'object') return res.status(400).json({ ok: false, error: 'invalid_order' });
     const qty = Number(it.qty);
     const product = products.find(p => (it.id && p.id === it.id) || p.name === it.product);
-    if (!product || !product.in_stock || !Number.isInteger(qty) || qty < 1 || qty > 3) return res.status(400).json({ ok: false, error: 'invalid_order' });
+    if (!product || !product.in_stock || !(Number(product.price) > 0) || !Number.isInteger(qty) || qty < 1 || qty > 3) return res.status(400).json({ ok: false, error: 'invalid_order' });
     const color = clean(it.color, 40);
     const same = items.find(x => x.productId === product.id && x.color === color);
     if (same) { same.qty += qty; if (same.qty > 3) return res.status(400).json({ ok: false, error: 'invalid_order' }); }

@@ -77,3 +77,8 @@ test('accessories from data/accessoires.json are orderable and re-priced on the 
   try{const r=res();await fresh(request({...input(),product:acc.name,qty:'1',price:1}),r);assert.equal(r.code,201);assert.equal(captured.unitPrice,350);assert.equal(captured.total,350);}
   finally{accs.splice(accs.indexOf(acc),1);delete require.cache[path];store.save=saved;if(env===undefined)delete process.env.BLOB_READ_WRITE_TOKEN;else process.env.BLOB_READ_WRITE_TOKEN=env;}
 });
+test('a product without a price (price on request) is never accepted by the order API',async()=>{
+  const req=products.find(p=>!(Number(p.price)>0));
+  if(!req) return;
+  const r=res();await intake(request({...input(),product:req.name,qty:'1'},{headers:{'x-forwarded-for':randomUUID()}}),r);assert.equal(r.code,400);
+});
