@@ -1,1 +1,168 @@
-[]
+[
+  {
+    "id": "acc-protege-cables-spirale",
+    "name": "Protège-câbles spirale bleu – moto, trottinette & vélo",
+    "price": 0,
+    "in_stock": true,
+    "images": [],
+    "category": "acc-cable",
+    "brand": "",
+    "compatible": "",
+    "short_desc": {
+      "fr": "Gaine spirale souple pour regrouper, couvrir et protéger les câbles apparents d’une moto, d’une trottinette ou d’un vélo contre les frottements et l’usure quotidienne.",
+      "ar": "غلاف حلزوني مرن لتجميع وتغطية وحماية الأسلاك الظاهرة في الدراجة النارية أو السكوتر أو الدراجة من الاحتكاك والتآكل اليومي."
+    },
+    "desc": {
+      "fr": "",
+      "ar": ""
+    },
+    "features": {
+      "fr": [
+        "Couleur : bleu",
+        "Matière : plastique souple",
+        "Accessoire de protection de câbles"
+      ],
+      "ar": [
+        "اللون: أزرق",
+        "المادة: بلاستيك مرن",
+        "إكسسوار لحماية الأسلاك"
+      ]
+    },
+    "badge": null
+  },
+  {
+    "id": "acc-enceinte-velo-7588",
+    "name": "Enceinte vélo rechargeable USB 7588",
+    "price": 0,
+    "in_stock": true,
+    "images": [],
+    "category": "acc-audio",
+    "brand": "",
+    "compatible": "",
+    "colors": [
+      "Noir",
+      "Rouge",
+      "Vert"
+    ],
+    "short_desc": {
+      "fr": "Enceinte compacte et rechargeable, conçue pour se fixer sur le guidon. Du son nomade pour les cyclistes et les utilisateurs de trottinette.",
+      "ar": "مكبر صوت صغير قابل للشحن، مصمم للتثبيت على المقود. صوت متنقل لمستعملي الدراجات والسكوترات."
+    },
+    "desc": {
+      "fr": "",
+      "ar": ""
+    },
+    "features": {
+      "fr": [
+        "Modèle : 7588",
+        "Recharge : Micro USB",
+        "Fixation sur le guidon",
+        "Couleurs : noir, rouge, vert"
+      ],
+      "ar": [
+        "الموديل: 7588",
+        "الشحن: Micro USB",
+        "يُثبَّت على المقود",
+        "الألوان: أسود، أحمر، أخضر"
+      ]
+    },
+    "badge": null
+  },
+  {
+    "id": "acc-retroviseurs-cnc-vert",
+    "name": "Rétroviseurs moto CNC aluminium vert (paire)",
+    "price": 0,
+    "in_stock": true,
+    "images": [],
+    "category": "acc-mirrors",
+    "brand": "",
+    "compatible": "",
+    "short_desc": {
+      "fr": "Rétroviseurs moto au style sportif, détails verts façon aluminium anodisé et finition moderne aspect carbone.",
+      "ar": "مرايا دراجة نارية بطابع رياضي، بتفاصيل خضراء بمظهر الألومنيوم المؤكسد ولمسة عصرية بمظهر الكربون."
+    },
+    "desc": {
+      "fr": "",
+      "ar": ""
+    },
+    "features": {
+      "fr": [
+        "Couleur : vert et noir",
+        "Finition aspect carbone",
+        "Ensemble de rétroviseurs moto"
+      ],
+      "ar": [
+        "اللون: أخضر وأسود",
+        "لمسة بمظهر الكربون",
+        "طقم مرايا للدراجة النارية"
+      ]
+    },
+    "badge": null
+  },
+  {
+    "id": "acc-lampe-frontale-led",
+    "name": "Lampe frontale multi-LED rechargeable",
+    "price": 0,
+    "in_stock": true,
+    "images": [],
+    "category": "acc-safety",
+    "brand": "",
+    "compatible": "",
+    "colors": [
+      "Noir",
+      "Rouge"
+    ],
+    "short_desc": {
+      "fr": "Lampe frontale LED rechargeable, mains libres. Pratique à vélo, pour l’entretien de la moto et pour les activités en plein air.",
+      "ar": "مصباح رأسي LED قابل للشحن، يترك اليدين حرتين. عملي أثناء ركوب الدراجة وصيانة الدراجة النارية والأنشطة في الهواء الطلق."
+    },
+    "desc": {
+      "fr": "",
+      "ar": ""
+    },
+    "features": {
+      "fr": [
+        "Batterie rechargeable intégrée",
+        "Utilisation mains libres",
+        "Couleurs : noir, rouge"
+      ],
+      "ar": [
+        "بطارية مدمجة قابلة للشحن",
+        "استعمال دون اليدين",
+        "الألوان: أسود، أحمر"
+      ]
+    },
+    "badge": null
+  },
+  {
+    "id": "acc-retroviseur-universel-noir",
+    "name": "Rétroviseur moto universel noir",
+    "price": 0,
+    "in_stock": true,
+    "images": [],
+    "category": "acc-mirrors",
+    "brand": "",
+    "compatible": "",
+    "short_desc": {
+      "fr": "Rétroviseur pour moto et scooter, pour une meilleure visibilité arrière, avec un look pratique et moderne.",
+      "ar": "مرآة خلفية للدراجة النارية والسكوتر، لرؤية أفضل للخلف بمظهر عملي وعصري."
+    },
+    "desc": {
+      "fr": "",
+      "ar": ""
+    },
+    "features": {
+      "fr": [
+        "Couleur : noir",
+        "Miroir rectangulaire",
+        "Bras de fixation allongé"
+      ],
+      "ar": [
+        "اللون: أسود",
+        "مرآة مستطيلة",
+        "ذراع تثبيت طويل"
+      ]
+    },
+    "badge": null
+  }
+]

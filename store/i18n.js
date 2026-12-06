@@ -206,26 +206,28 @@ STRINGS.ar.m = {
 };
 
 // Accessories department. Categories match the CMS select in admin/config.yml.
-export const ACC_CATS = ['acc-helmet', 'acc-safety', 'acc-parts', 'acc-tires', 'acc-charge', 'acc-lock', 'acc-bags', 'acc-other'];
+export const ACC_CATS = ['acc-helmet', 'acc-safety', 'acc-mirrors', 'acc-parts', 'acc-cable', 'acc-tires', 'acc-charge', 'acc-audio', 'acc-lock', 'acc-bags', 'acc-other'];
 Object.assign(STRINGS.fr.cats, {
   'acc-helmet': 'Casques', 'acc-safety': 'Sécurité & éclairage', 'acc-parts': 'Pièces détachées', 'acc-tires': 'Pneus & chambres à air',
-  'acc-charge': 'Chargeurs & batteries', 'acc-lock': 'Antivols', 'acc-bags': 'Sacs & supports', 'acc-other': 'Autres accessoires'
+  'acc-charge': 'Chargeurs & batteries', 'acc-lock': 'Antivols', 'acc-bags': 'Sacs & supports', 'acc-other': 'Autres accessoires',
+  'acc-mirrors': 'Rétroviseurs', 'acc-cable': 'Protection de câbles', 'acc-audio': 'Audio & électronique'
 });
 Object.assign(STRINGS.ar.cats, {
   'acc-helmet': 'خوذات', 'acc-safety': 'السلامة والإضاءة', 'acc-parts': 'قطع الغيار', 'acc-tires': 'العجلات والإطارات الداخلية',
-  'acc-charge': 'الشواحن والبطاريات', 'acc-lock': 'أقفال مضادة للسرقة', 'acc-bags': 'الحقائب والحوامل', 'acc-other': 'إكسسوارات أخرى'
+  'acc-charge': 'الشواحن والبطاريات', 'acc-lock': 'أقفال مضادة للسرقة', 'acc-bags': 'الحقائب والحوامل', 'acc-other': 'إكسسوارات أخرى',
+  'acc-mirrors': 'المرايا', 'acc-cable': 'حماية الأسلاك', 'acc-audio': 'الصوت والإلكترونيات'
 });
 Object.assign(STRINGS.fr.m, {
   accessories: 'Accessoires', scooters: 'Trottinettes', accTitle: 'Accessoires & équipement', accShop: 'Voir les accessoires',
   accLead: 'Casques, pièces, chargeurs et équipements pour votre trottinette.', compatible: 'Compatible',
   accEmpty: 'Les accessoires arrivent bientôt.', accEmptyHint: 'Besoin d’une pièce ou d’un accessoire ? Demandez-nous sur WhatsApp, nous vous répondons rapidement.',
   onRequest: 'Prix sur demande', askPrice: 'Demander le prix', onRequestHint: 'Contactez-nous pour le prix et la disponibilité.', addShort: 'Ajouter',
-  accAsk: 'Demander un accessoire', allResults: 'Tous les produits', accFit: 'Accessoires compatibles', items: n => n + (n > 1 ? ' articles' : ' article')
+  accAsk: 'Demander un accessoire', allResults: 'Tous les produits', accFit: 'Accessoires compatibles', noPhoto: 'Photo bientôt disponible', items: n => n + (n > 1 ? ' articles' : ' article')
 });
 Object.assign(STRINGS.ar.m, {
   accessories: 'الإكسسوارات', scooters: 'السكوترات', accTitle: 'الإكسسوارات والتجهيزات', accShop: 'تصفّح الإكسسوارات',
   accLead: 'خوذات، قطع غيار، شواحن وتجهيزات لسكوترك.', compatible: 'متوافق مع',
   accEmpty: 'الإكسسوارات قادمة قريباً.', accEmptyHint: 'تحتاج قطعة أو إكسسواراً؟ راسلنا على واتساب وسنجيبك بسرعة.',
   onRequest: 'السعر عند الطلب', askPrice: 'اطلب السعر', onRequestHint: 'تواصل معنا لمعرفة السعر والتوفر.', addShort: 'أضف',
-  accAsk: 'اطلب إكسسواراً', allResults: 'كل المنتجات', accFit: 'إكسسوارات متوافقة', items: n => n + ' منتج'
+  accAsk: 'اطلب إكسسواراً', allResults: 'كل المنتجات', accFit: 'إكسسوارات متوافقة', noPhoto: 'الصورة قريباً', items: n => n + ' منتج'
 });

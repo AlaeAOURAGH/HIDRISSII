@@ -48,8 +48,8 @@ export const icon = I;
 const TRUST_ICONS = [I.truck, I.cash, I.shield, I.store];
 
 // Responsive product image: 480w preview + 960w display variants from the build.
-export function pic(img, alt, { sizes = '(min-width: 1200px) 22vw, (min-width: 700px) 30vw, 50vw', eager = false, cls = '' } = {}) {
-  if (!img) return `<div class="ph ${cls}" aria-hidden="true">${I.bolt}</div>`;
+export function pic(img, alt, { sizes = '(min-width: 1200px) 22vw, (min-width: 700px) 30vw, 50vw', eager = false, cls = '', label = '' } = {}) {
+  if (!img) return `<div class="ph ${cls}"><img class="ph-mark" src="/assets/hidrissi-mark.svg" width="56" height="56" alt="" aria-hidden="true">${label ? `<span>${esc(label)}</span>` : ''}</div>`;
   const set = img.small !== img.display ? ` srcset="${esc(img.small)} 480w, ${esc(img.display)} 960w" sizes="${sizes}"` : '';
   return `<img class="${cls}" src="${esc(img.small)}"${set} width="${img.w}" height="${img.h}" alt="${esc(alt)}" ${eager ? 'fetchpriority="high" loading="eager"' : 'loading="lazy"'} decoding="async">`;
 }
@@ -77,7 +77,7 @@ const specChips = (p, lang) => [[I.bolt, p.power], [I.gauge, specText(p, 'speed'
 export function card(p, lang, { eager = false, sizes } = {}) {
   const L = t(lang), M = L.m, off = pct(p);
   return `<article class="pcard${p.inStock || p.onRequest ? '' : ' is-out'}">
-  <a class="pcard-media plate" href="${productHref(p)}" data-nav tabindex="-1" aria-hidden="true">${pic(p.images[0], '', { eager, sizes })}</a>
+  <a class="pcard-media plate" href="${productHref(p)}" data-nav tabindex="-1" aria-hidden="true">${pic(p.images[0], '', { eager, sizes, label: p.images.length ? '' : M.noPhoto })}</a>
   <div class="pcard-tags">${off ? `<span class="tag tag-sale">${esc(M.off(off))}</span>` : ''}${p.badge ? `<span class="tag">${tx(p.badge, lang)}</span>` : ''}</div>
   <div class="pcard-body">
     <span class="pcard-brand">${esc(p.brand)}</span>
@@ -291,11 +291,11 @@ ${crumbs(L, [p.kind === 'accessory' ? [M.accessories, accHref()] : [L.nav.shop, 
   <div class="gallery${p.images.length > 1 ? '' : ' single'}">
     ${p.images.length > 1 ? `<div class="thumbs" role="list">${p.images.map((im, i) => `<button type="button" role="listitem" class="thumb${i === img ? ' on' : ''}" data-goto="${i}" aria-label="${esc(L.product.photo(i + 1, p.images.length))}"${i === img ? ' aria-current="true"' : ''}><img src="${esc(im.thumb)}" alt="" width="64" height="80" loading="lazy" decoding="async"></button>`).join('')}</div>` : ''}
     <div class="stage" data-stage>
-      ${p.images.length ? p.images.map((im, i) => `<figure class="slide${i === img ? ' on' : ''}" ${i === img ? '' : 'aria-hidden="true"'}>${pic(im, p.name + ' — ' + (i + 1), { sizes: '(min-width: 1100px) 40vw, 100vw', eager: i === img })}</figure>`).join('') : pic(null)}
+      ${p.images.length ? p.images.map((im, i) => `<figure class="slide${i === img ? ' on' : ''}" ${i === img ? '' : 'aria-hidden="true"'}>${pic(im, p.name + ' — ' + (i + 1), { sizes: '(min-width: 1100px) 40vw, 100vw', eager: i === img })}</figure>`).join('') : pic(null, '', { label: M.noPhoto })}
       ${off ? `<span class="tag tag-sale stage-tag">${esc(M.off(off))}</span>` : ''}
       ${p.images.length > 1 ? `<button class="nav-btn prev" type="button" data-img="-1" aria-label="${esc(L.product.prev)}">${I.left}</button><button class="nav-btn next" type="button" data-img="1" aria-label="${esc(L.product.next)}">${I.right}</button>` : ''}
-      <button class="icon-btn zoom-btn" type="button" data-zoom aria-label="${esc(L.product.zoom)}">${I.zoom}</button>
-      <span class="counter" aria-live="polite">${esc(L.product.photo(img + 1, Math.max(1, p.images.length)))}</span>
+      ${p.images.length ? `<button class="icon-btn zoom-btn" type="button" data-zoom aria-label="${esc(L.product.zoom)}">${I.zoom}</button>
+      <span class="counter" aria-live="polite">${esc(L.product.photo(img + 1, p.images.length))}</span>` : ''}
     </div>
   </div>
 

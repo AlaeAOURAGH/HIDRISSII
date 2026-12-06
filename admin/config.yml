@@ -122,7 +122,7 @@ collections:
       - {label: En rupture de stock, field: in_stock, pattern: false}
     fields:
       - {name: name, label: Nom de l’accessoire, widget: string, hint: 'Exemple : Casque urbain avec visière. Ce nom est visible par les clients.'}
-      - {name: price, label: Prix de vente (dh), widget: number, value_type: float, min: 0, hint: 'Écrivez uniquement le montant. Exemple : 350.'}
+      - {name: price, label: Prix de vente (dh), widget: number, value_type: float, min: 0, hint: 'Écrivez uniquement le montant. Exemple : 350. Mettez 0 pour afficher « Prix sur demande ».'}
       - {name: in_stock, label: Disponible à la vente, widget: boolean, default: true}
       - name: images
         label: Photos
@@ -142,8 +142,12 @@ collections:
           - {label: Chargeurs & batteries, value: acc-charge}
           - {label: Antivols, value: acc-lock}
           - {label: Sacs & supports, value: acc-bags}
+          - {label: Rétroviseurs, value: acc-mirrors}
+          - {label: Protection de câbles, value: acc-cable}
+          - {label: Audio & électronique, value: acc-audio}
           - {label: Autres accessoires, value: acc-other}
       - {name: brand, label: Marque (facultatif), widget: string, required: false}
+      - {name: colors, label: Couleurs disponibles (facultatif), widget: list, required: false, hint: 'Une couleur par ligne. Exemple : Noir. Le client pourra choisir.'}
       - {name: compatible, label: Compatible avec (facultatif), widget: string, required: false, hint: 'Exemple : DEIMOS, KEPOW MAX — ou « Tous modèles ». L’accessoire apparaîtra aussi sur la page de ces trottinettes.'}
       - name: short_desc
         label: Petit texte de présentation
