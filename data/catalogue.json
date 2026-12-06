@@ -1,6 +1,6 @@
 [
   {
-    "name": "SMART GYRO",
+    "name": "SMARTGYRO Rockway GT",
     "price": 5700,
     "in_stock": true,
     "images": [
@@ -8,7 +8,7 @@
       "/uploads/WhatsApp Image 2026-12-06 at 14.36.51.jpeg",
       "/uploads/WhatsApp Image 2026-12-06 at 14.36.51.jpeg"
     ],
-    "brand": "ROCKWAY GT",
+    "brand": "SMARTGYRO",
     "category": "city",
     "power": "1800W",
     "speed": "45km",
@@ -1248,10 +1248,11 @@
     }
   },
   {
-    "name": "TEKNES pro plus",
+    "name": "TEKNES Pro Plus",
     "price": 3600,
     "in_stock": true,
     "images": [
+      "/uploads/teknes-pro-plus-showroom.webp",
       "/img/teknes-kcity-front-1200.webp",
       "/img/teknes-kcity-1-1200.webp",
       "/img/teknes-kcity-2-1200.webp",
@@ -1614,14 +1615,14 @@
     }
   },
   {
-    "name": "HONEY WHALE",
+    "name": "Honeywhale M2 Pro",
     "price": 2300,
     "in_stock": true,
     "images": [
-      "/uploads/58d854f2-411b-41da-9e75-c3a5fcc643e4.jpg",
+      "/uploads/honeywhale-m2-pro-showroom.webp",
       "/uploads/58d854f2-411b-41da-9e75-c3a5fcc643e4.jpg"
     ],
-    "brand": "M2 PRO",
+    "brand": "Honeywhale",
     "category": "city",
     "power": "500w",
     "speed": "30km",
@@ -1639,15 +1640,14 @@
     "id": "3d20827d-27f6-4adf-a07b-fc1183d7ed58"
   },
   {
-    "name": "SOFLOW",
+    "name": "SoFlow SO3 Gen 2",
     "price": 3200,
     "in_stock": true,
     "images": [
-      "/uploads/9918c640-0a84-4783-b753-98cb94e4d6cc.jpg",
-      "/uploads/9918c640-0a84-4783-b753-98cb94e4d6cc.jpg",
+      "/uploads/soflow-so3-gen2-showroom.webp",
       "/uploads/9918c640-0a84-4783-b753-98cb94e4d6cc.jpg"
     ],
-    "brand": "So3 GEN 2",
+    "brand": "SoFlow",
     "category": "city",
     "power": "350w",
     "speed": "25km",
