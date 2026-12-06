@@ -5,7 +5,8 @@
   "description": "HIDRISSI — bilingual (FR/AR) electric-scooter catalog with WhatsApp/COD ordering.",
   "scripts": {
     "build:images": "node scripts/convert-images.mjs",
-    "build": "node scripts/build.js"
+    "build": "node scripts/build.js",
+    "test": "node --test tests/orders.test.cjs tests/gallery-images.test.cjs tests/store.test.mjs"
   },
   "dependencies": {
     "@vercel/blob": "^2.9.0",

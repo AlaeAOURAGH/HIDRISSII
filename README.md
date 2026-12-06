@@ -11,20 +11,33 @@ is also captured server-side (Google Sheet) so no lead is lost.
 ## What ships
 
 ```
-index.html            Production single-page catalog (static; boots React from CDN)
-support.js            Design-component runtime (unchanged)
-products.json         Catalog data — prices/specs/text, bilingual { fr, ar }  ← edit this
-img/                  Pre-optimized WebP (1200px display + 600px thumbnail, q75)
-assets/               Logos + og-cover.jpg (social share)
-api/order.js          POST /api/order → validates + honeypot + rate-limit → Google Sheet
-api/config.js         GET  /api/config → { waNumber } from env
-robots.txt, sitemap.xml
-vercel.json           cleanUrls + long-lived cache headers for /img and /assets
-scripts/              Local build tooling (NOT deployed — see .vercelignore)
+store/                Storefront (vanilla ES modules, no framework, no CDN runtime)
+  catalog.js          Catalog engine: normalization, filters, facets, sort, search, pagination
+  cart.js             Cart (localStorage) — limits match the order API (5 models, 3 per model)
+  views.js            HTML views shared by the browser and the build-time prerender
+  app.js              Routing (?modele=, ?vue=boutique|commande|confirmation), events, checkout
+  i18n.js             All copy, French + Arabic (RTL). Only claims the business can verify.
+  store.css           Design system ("Ink & Current"): tokens, layout, components, RTL
+  index.template.html Page shell; scripts/build-store.mjs fills in SEO, JSON-LD and the home page
+data/catalogue.json   Product entries edited by the CMS (/admin)            ← edit this
+data/products.json    Catalog envelope (WhatsApp number, metadata)
+img/, uploads/        Product photos; build generates responsive WebP in dist/media/
+assets/               Logos, hero photo, og-cover.jpg
+api/order-new.js      POST /api/order → validates, re-prices server-side, stores in Vercel Blob
+api/orders.js         Private order list for /admin/orders (GitHub-token protected)
+admin/                Sveltia CMS + order dashboard
+scripts/build.js      npm run build → dist/
 ```
 
-The design source (`*.dc.html`) and raw photos (`uploads/`) stay local; they are
-excluded from deploys via `.vercelignore` / `.gitignore`.
+The storefront reads `/data/products.json` at runtime, so every CMS change
+(price, stock, photos, new model) appears after the next build with no code
+change. Optional product fields the storefront understands when present:
+`old_price`, `colors`, `battery`, `weight`, `charge_time`, `condition`
+(`new` / `used` / `refurbished`), `featured`, `added_at`. Filters for a spec
+only appear once at least two models have that value.
+
+The older design source (`*.dc.html`, root CSS, `support.js`, root
+`index.html`) is no longer deployed; it stays for the photo-ingest scripts.
 
 ## Image pipeline
 
@@ -45,12 +58,9 @@ shift; the aspect-ratio wrappers keep the grid stable.
 
 ### Editing the catalog
 
-- **Change a price / spec / description:** edit `products.json` and redeploy.
-  Bilingual fields are `{ "fr": "...", "ar": "..." }`.
-- **Add a product or photo:** put the source photo in `uploads/`, add the product
-  (with `imagePaths`) to the `<script data-dc-script>` block in
-  `Catalog v2 -standalone-src-.dc.html`, then run `npm run build:images` (rebuilds
-  `products.json`) and `node scripts/build-html.mjs` (rebuilds `index.html`).
+Use `/admin` (see `README-ADMIN.md`). Every model, price, stock flag and
+photo comes from `data/catalogue.json`; `npm run build` validates it (unique
+IDs, valid prices, existing images) and regenerates `dist/`.
 
 ## Order capture
 
@@ -101,18 +111,20 @@ dashboard — SSL is automatic.
 
 ## SEO / Analytics
 
-- `<title>`, meta description, canonical, Open Graph + Twitter cards, `Store`
-  JSON-LD, and `og-cover.jpg` are in `index.html` / `assets/`.
-- `robots.txt` + `sitemap.xml` reference `https://hidrissi.ma` — update if the
-  domain differs.
+- `scripts/build-store.mjs` writes the `<title>`, description, canonical, Open
+  Graph tags, `Store` + `Product` JSON-LD (price and stock from the catalog),
+  a prerendered home page and a no-JS product list into `dist/index.html`.
 - Analytics are inert until configured: edit the IDs in the
-  `window.HIDRISSI_ANALYTICS = { ga4: 'G-XXXX…', metaPixel: 'XXXX…' }` line near
-  the top of `index.html`. They only load once the `X` placeholders are replaced.
+  `window.HIDRISSI_ANALYTICS = { ga4: 'G-XXXX…', metaPixel: 'XXXX…' }` line in
+  `store/index.template.html`. They only load once the `X` placeholders are replaced.
 
 ## Local preview
 
 ```bash
+npm install
+npm run build              # → dist/
+npm test                   # order API, cart, catalog engine, views, image pipeline
 vercel dev                 # full stack incl. /api routes  (needs env in .env.local)
-# or static-only:
-npx serve .                # then open http://localhost:3000
+# or static-only (orders will show the "could not be saved" message):
+npx serve dist
 ```

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!--SEO-->
+<meta name="theme-color" content="#0E1621">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+<link rel="preload" as="image" media="(max-width: 767px)" href="/assets/deco/hero-night-m-800.webp" fetchpriority="high">
+<link rel="preload" as="image" media="(min-width: 768px)" href="/assets/deco/hero-night-1376.webp" imagesrcset="/assets/deco/hero-night-640.webp 640w, /assets/deco/hero-night-1376.webp 1376w" imagesizes="(min-width: 1024px) 66vw, 100vw" fetchpriority="high">
+<link rel="stylesheet" href="/store/store.css?v=__BUILD__">
+<link rel="modulepreload" href="/store/app.js?v=__BUILD__">
+<script>window.HIDRISSI_ANALYTICS = { ga4: 'G-XXXXXXXXXX', metaPixel: 'XXXXXXXXXXXXXXX' };</script>
+<script>(function(){var a=window.HIDRISSI_ANALYTICS||{};function ok(v){return v&&!/X{4,}/.test(v);}
+if(ok(a.ga4)){var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id='+a.ga4;document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments);};gtag('js',new Date());gtag('config',a.ga4);}
+if(ok(a.metaPixel)){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init',a.metaPixel);fbq('track','PageView');}})();</script>
+<script>try{if(localStorage.getItem('hidrissi-lang')==='ar'){document.documentElement.lang='ar';document.documentElement.dir='rtl';}}catch(e){}</script>
+<!--JSONLD-->
+</head>
+<body data-view="home">
+<a class="skip" href="#view">Aller au contenu</a>
+<header id="site-header" class="site-header"><!--HEADER--></header>
+<main id="view" tabindex="-1"><!--VIEW--></main>
+<footer id="site-footer" class="site-footer"><!--FOOTER--></footer>
+<nav id="tabbar" class="tabbar" aria-label="Navigation mobile"><!--TABBAR--></nav>
+
+<div id="cart" class="drawer-wrap" hidden><div class="scrim"></div><aside class="drawer" id="cart-panel" role="dialog" aria-modal="true" aria-labelledby="cart-title"></aside></div>
+
+<div id="search" class="search-wrap" hidden><div class="scrim"></div>
+  <div class="search-panel" role="dialog" aria-modal="true" aria-label="Rechercher">
+    <form id="search-form" class="search-form" role="search">
+      <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+      <label class="sr" for="search-input" data-i18n-title>Rechercher</label>
+      <input id="search-input" type="search" autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls="search-list" aria-expanded="false" placeholder="Modèle, marque…">
+      <button type="button" class="icon-btn" data-close-search aria-label="Fermer"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </form>
+    <div id="search-results"></div>
+  </div>
+</div>
+
+<div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true" aria-label="Photo">
+  <div class="lb-stage"><img alt="" decoding="async"></div>
+  <button type="button" class="icon-btn lb-close" data-lb-close aria-label="Fermer"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <button type="button" class="nav-btn lb-prev" data-lb-step="-1" aria-label="Photo précédente"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+  <button type="button" class="nav-btn lb-next" data-lb-step="1" aria-label="Photo suivante"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+  <span class="lb-count mono"></span>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<!--NOSCRIPT-->
+<script type="module" src="/store/app.js?v=__BUILD__"></script>
+</body>
+</html>

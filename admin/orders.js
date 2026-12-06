@@ -32,7 +32,7 @@
       const cell = (...children) => { const td = node('td'); td.append(...children); tr.append(td); return td; };
       cell(node('strong', 'H-' + order.id.slice(14, 22).toUpperCase()), node('small', date(order.createdAt)));
       cell(node('strong', order.name), node('small', order.phone));
-      cell(node('strong', order.product), node('small', order.qty + ' × ' + money(order.unitPrice)), node('strong', money(order.total)));
+      cell(node('strong', order.product), node('small', order.unitPrice == null ? order.qty + ' articles' : order.qty + ' × ' + money(order.unitPrice)), node('strong', money(order.total)));
       cell(node('strong', order.city || '—'), node('small', order.address || 'Adresse non précisée'));
       const select = node('select'); select.setAttribute('aria-label', 'Statut de la commande de ' + order.name); select.dataset.status = order.status;
       for (const [value, label] of Object.entries(labels)) { const option = node('option', label); option.value = value; option.selected = value === order.status; select.append(option); }
@@ -48,7 +48,7 @@
     }
   }
   function showDetails(o) {
-    const fields = { 'Référence complète': o.id, 'Reçue le': date(o.createdAt), 'Client': o.name, 'Téléphone': o.phone, 'Ville': o.city, 'Adresse': o.address, 'Modèle': o.product, 'Quantité': o.qty, 'Prix unitaire': money(o.unitPrice), 'Total': money(o.total), 'Note du client': o.note, 'Langue': o.lang === 'ar' ? 'Arabe' : 'Français', 'Statut': labels[o.status], 'Dernière mise à jour': date(o.updatedAt), 'Origine': 'Formulaire du site' };
+    const fields = { 'Référence complète': o.id, 'Reçue le': date(o.createdAt), 'Client': o.name, 'Téléphone': o.phone, 'Ville': o.city, 'Adresse': o.address, 'Modèle': o.product, 'Quantité': o.qty, 'Prix unitaire': o.unitPrice == null ? (o.items || []).map(it => it.product + (it.color ? ' (' + it.color + ')' : '') + ' : ' + it.qty + ' × ' + money(it.unitPrice)).join(' · ') : money(o.unitPrice), 'Total': money(o.total), 'Note du client': o.note, 'Langue': o.lang === 'ar' ? 'Arabe' : 'Français', 'Statut': labels[o.status], 'Dernière mise à jour': date(o.updatedAt), 'Origine': 'Formulaire du site' };
     $('detail-fields').replaceChildren(); for (const [label, value] of Object.entries(fields)) $('detail-fields').append(node('dt', label), node('dd', value || '—'));
     $('contact').replaceChildren();
     const digits = o.phone.replace(/[^0-9]/g, '');

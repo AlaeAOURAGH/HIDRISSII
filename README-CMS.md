@@ -12,7 +12,7 @@ The production CMS now targets `/api/auth` and `/api/callback` on `https://www.h
 
 This OAuth application requests `public_repo` access; GitHub OAuth scopes cover the user's accessible public repositories, not just this repository. The callback checks write permission on `AlaeAOURAGH/HIDRISSII` before releasing a token to the CMS. It uses a short-lived Secure/HttpOnly state cookie and sends the result only to the exact production origin. The CMS itself is configured to edit this repository. A repository-scoped GitHub App authenticator is an alternative if narrower token access is required. Leave Device Flow and wildcard callbacks disabled. Token-expiration/refresh support has not been configured; users can revoke access through GitHub settings.
 
-Canonical product content: `data/catalogue.json`. Root `products.json`, `index.html` and `dist/data/products.json` are generated compatibility/build output. Run `npm run build` after edits; publish `dist/`. Do not run the old image ingest script against the canonical catalog: it regenerates the legacy catalog from the design source. Existing design files remain visual source for `scripts/build-html.mjs`.
+Canonical product content: `data/catalogue.json`. Root `products.json` and everything in `dist/` are generated build output. Run `npm run build` after edits; publish `dist/`. Do not run the old image ingest script against the canonical catalog: it regenerates the legacy catalog from the design source. The storefront lives in `store/` and is prerendered by `scripts/build-store.mjs`.
 
 ## GitHub and CMS
 
@@ -30,6 +30,6 @@ The current Vercel functions (`api/config.js`, `api/order.js`) remain in source.
 
 ## Checks and local preview
 
-Run `npm run build`, then serve `dist/` over HTTP (for example `npx serve dist`). Verify FR/AR, filters, product details, stock restrictions and order links. Open `/admin/` and use Sveltia's local repository workflow for a disposable create/edit/delete test before connecting production. A successful build validates unique IDs, finite nonnegative prices and local image existence. It regenerates the no-JS list between PRODUCTS_START/PRODUCTS_END and Product JSON-LD.
+Run `npm run build`, then serve `dist/` over HTTP (for example `npx serve dist`). Verify FR/AR, filters, product details, stock restrictions and order links. Open `/admin/` and use Sveltia's local repository workflow for a disposable create/edit/delete test before connecting production. A successful build validates unique IDs, finite nonnegative prices and local image existence. It regenerates the prerendered home page, the no-JS product list and Product JSON-LD.
 
 Photos are compressed manually before upload: max 1600px, below 500KB, JPEG/PNG/WebP. Existing WebP assets and thumbnail metadata remain intact. Do not delete old media merely because an entry is removed.
