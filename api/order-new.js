@@ -1,7 +1,8 @@
 // Validated public intake. No public endpoint returns customer details.
 const { randomUUID } = require('node:crypto');
 const store = require('../lib/order-store');
-const products = require('../data/catalogue.json');
+// Scooters and accessories: the server prices every line from these files.
+const products = [...require('../data/catalogue.json'), ...require('../data/accessoires.json')];
 const hits = new Map();
 const clean = (v, max) => typeof v === 'string' ? v.replace(/[\x00-\x1f\x7f]/g, ' ').trim().slice(0, max) : '';
 module.exports = async (req, res) => {

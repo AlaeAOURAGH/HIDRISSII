@@ -56,7 +56,10 @@ export function normalizeProduct(p, index = 0) {
     id: String(p.id || p.name || index),
     name: String(p.name || '').trim(),
     brand: String(p.brand || '').trim(),
-    category: p.category || 'city',
+    // Accessories come from data/accessoires.json (type: 'accessory') and use acc-* categories.
+    kind: p.type === 'accessory' || String(p.category || '').startsWith('acc-') ? 'accessory' : 'scooter',
+    category: p.category || (p.type === 'accessory' ? 'acc-other' : 'city'),
+    compatible: String(p.compatible || '').trim(),
     categoryLabel: p.category_label || null,
     price: Number(p.price) || 0,
     oldPrice: Number(p.old_price) > Number(p.price) ? Number(p.old_price) : null,
@@ -92,7 +95,7 @@ export function normalizeProduct(p, index = 0) {
     weight: parseUpper(product.weight),
     chargeTime: parseUpper(product.chargeTime)
   };
-  product.haystack = fold([product.name, product.brand, product.category, text(product.categoryLabel), text(product.badge), text(product.shortDesc), product.power].join(' '));
+  product.haystack = fold([product.name, product.brand, product.category, text(product.categoryLabel), text(product.badge), text(product.shortDesc), product.power, product.compatible].join(' '));
   return product;
 }
 
@@ -106,21 +109,24 @@ export function normalizeCatalog(data) {
 export const RANGE_KEYS = ['power', 'speed', 'range', 'battery', 'weight', 'chargeTime'];
 
 export const DEFAULT_QUERY = Object.freeze({
-  q: '', category: 'all', brands: [], priceMin: null, priceMax: null,
+  q: '', kind: 'all', category: 'all', brands: [], priceMin: null, priceMax: null,
   min: {}, max: {}, inStockOnly: false, condition: 'all', collection: 'all',
   sort: 'recommended', page: 1, pageSize: 12
 });
 
 // Curated collections derived from real data (no hand-maintained lists).
+// Scooter-only: an accessory never lands in "under 3,500 dh" or "performance".
+const sc = fn => p => p.kind === 'scooter' && fn(p);
 export const COLLECTIONS = {
-  performance: p => p.category === 'perf' || (p.n.power || 0) >= 1500,
-  urban: p => p.category === 'city',
-  longRange: p => (p.n.range || 0) >= 55,
-  lightweight: p => p.category === 'compact' || ((p.n.weight || 99) <= 16),
-  value: p => p.price > 0 && p.price <= 3500
+  performance: sc(p => p.category === 'perf' || (p.n.power || 0) >= 1500),
+  urban: sc(p => p.category === 'city'),
+  longRange: sc(p => (p.n.range || 0) >= 55),
+  lightweight: sc(p => p.category === 'compact' || ((p.n.weight || 99) <= 16)),
+  value: sc(p => p.price > 0 && p.price <= 3500)
 };
 
 function matches(p, q, skip) {
+  if (q.kind !== 'all' && p.kind !== q.kind) return false;
   if (skip !== 'category' && q.category !== 'all' && p.category !== q.category) return false;
   if (skip !== 'brands' && q.brands.length && !q.brands.includes(p.brand)) return false;
   if (skip !== 'price' && q.priceMin != null && p.price < q.priceMin) return false;
@@ -170,17 +176,19 @@ export function facets(products, input = {}) {
     for (const p of products) if (matches(p, q, skip)) { const v = key(p); out[v] = (out[v] || 0) + 1; }
     return out;
   };
+  // Spec ranges, prices and conditions describe the current department only.
+  const pool = products.filter(p => q.kind === 'all' || p.kind === q.kind);
   const bounds = {};
   for (const k of RANGE_KEYS) {
-    const vals = products.map(p => p.n[k]).filter(v => v != null);
+    const vals = pool.map(p => p.n[k]).filter(v => v != null);
     if (vals.length >= 2 && Math.min(...vals) !== Math.max(...vals)) bounds[k] = { min: Math.min(...vals), max: Math.max(...vals) };
   }
-  const prices = products.map(p => p.price).filter(Boolean);
+  const prices = pool.map(p => p.price).filter(Boolean);
   return {
     categories: count('category', p => p.category),
     brands: count('brands', p => p.brand),
     conditions: count('condition', p => p.condition || 'new'),
-    hasConditions: products.some(p => p.condition && p.condition !== 'new'),
+    hasConditions: pool.some(p => p.condition && p.condition !== 'new'),
     price: prices.length ? { min: Math.min(...prices), max: Math.max(...prices) } : { min: 0, max: 0 },
     bounds
   };
@@ -198,7 +206,7 @@ export function suggest(products, input, limit = 6) {
 
 // Similar models for comparison/related: same category first, closest price.
 export function similar(products, product, limit = 3) {
-  return products.filter(p => p.id !== product.id)
+  return products.filter(p => p.id !== product.id && p.kind === product.kind)
     .sort((a, b) => (Number(b.category === product.category) - Number(a.category === product.category)) || (Number(b.inStock) - Number(a.inStock)) || Math.abs(a.price - product.price) - Math.abs(b.price - product.price))
     .slice(0, limit);
 }

@@ -73,7 +73,7 @@ await mkdir(path.join(ROOT, 'dist'), { recursive: true });
 await writeFile(path.join(ROOT, 'dist/index.html'), html);
 await cp(path.join(ROOT, 'store'), path.join(ROOT, 'dist/store'), { recursive: true, filter: src => !src.endsWith('.template.html') });
 // Sitemap and robots follow the live domain and list every model page.
-const urls = ['/', '/?vue=boutique', ...products.map(p => '/?modele=' + encodeURIComponent(p.id))];
+const urls = ['/', '/?vue=boutique', ...(products.some(p => p.kind === 'accessory') ? ['/?vue=accessoires'] : []), ...products.map(p => '/?modele=' + encodeURIComponent(p.id))];
 const xmlEsc = s => s.replace(/&/g, '&amp;');
 await writeFile(path.join(ROOT, 'dist/sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

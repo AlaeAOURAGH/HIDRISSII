@@ -32,6 +32,13 @@ if (fs.existsSync('data/catalogue.json')) {
   if (!Array.isArray(entries)) throw new Error('data/catalogue.json must be an array');
   catalog.products = entries;
 }
+// Accessories are edited in their own CMS collection; they share the catalog,
+// cart and order API, marked type: 'accessory'.
+if (fs.existsSync('data/accessoires.json')) {
+  const acc = read('data/accessoires.json');
+  if (!Array.isArray(acc)) throw new Error('data/accessoires.json must be an array');
+  catalog.products = catalog.products.concat(acc.map(a => ({ ...a, type: 'accessory' })));
+}
 const ids = new Set();
 for (const p of catalog.products) {
   if (!p.id || ids.has(p.id) || !p.name || !Number.isFinite(p.price) || p.price < 0 || typeof p.in_stock !== 'boolean' || !Array.isArray(p.images)) throw new Error('Invalid product: ' + p.name);

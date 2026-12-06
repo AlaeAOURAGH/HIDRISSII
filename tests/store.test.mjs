@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { parsePower, parseUpper, parseBatteryWh, normalizeCatalog, query, facets, suggest, similar, DEFAULT_QUERY } from '../store/catalog.js';
 import * as Cart from '../store/cart.js';
-import { money, product, catalog, home } from '../store/views.js';
+import { money, product, catalog, home, card } from '../store/views.js';
 
 const raw = JSON.parse(readFileSync(new URL('../data/catalogue.json', import.meta.url)));
 const products = normalizeCatalog({ products: raw });
@@ -92,4 +92,28 @@ test('views escape catalogue text and never claim a sold-out model is orderable'
   assert.ok(product(s, products.find(p => p.inStock)).includes('data-buy-now'));
   assert.ok(home(s).includes('<h1'));
   assert.ok(catalog(s).length > 1000);
+});
+
+test('accessories live in their own department and never leak into scooter lists', () => {
+  const scooter = products[0];
+  const accs = normalizeCatalog({ products: [
+    { id: 'acc-1', name: 'Casque test', price: 350, in_stock: true, type: 'accessory', category: 'acc-helmet', compatible: scooter.name, images: [{ src: '/img/x.jpg' }] },
+    { id: 'acc-2', name: 'Antivol test', price: 220, in_stock: true, category: 'acc-lock', images: [{ src: '/img/y.jpg' }] }
+  ] });
+  assert.deepEqual(accs.map(a => a.kind), ['accessory', 'accessory']);
+  const all = [...products, ...accs];
+  assert.equal(query(all, { ...DEFAULT_QUERY, kind: 'scooter' }).total, products.length);
+  assert.equal(query(all, { ...DEFAULT_QUERY, kind: 'accessory' }).total, 2);
+  assert.equal(query(all, { ...DEFAULT_QUERY, kind: 'all' }).total, all.length);
+  assert.ok(similar(all, accs[0]).every(p => p.kind === 'accessory'));
+  assert.ok(similar(all, scooter).every(p => p.kind === 'scooter'));
+  const state = { lang: 'fr', products: all, byId: new Map(all.map(p => [p.id, p])), cart: [], route: { view: 'product', id: scooter.id }, waLink: m => 'https://wa.me/1?text=' + encodeURIComponent(m) };
+  assert.match(product(state, scooter), /Casque test/);
+  assert.match(card(accs[0], 'fr'), /Compatible/);
+  assert.match(home({ ...state, route: { view: 'home' } }), /Antivol test/);
+});
+
+test('with no accessories yet the site offers a WhatsApp request instead of an empty grid', () => {
+  const state = { lang: 'fr', products, byId, cart: [], route: { view: 'home' }, waLink: m => 'https://wa.me/1?text=' + encodeURIComponent(m) };
+  assert.match(home(state), /acc-banner/);
 });

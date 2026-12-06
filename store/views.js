@@ -3,8 +3,8 @@
 // Layout follows marketplace conventions: persistent search, category bar,
 // left-hand facets, dense product cards with price/stock/delivery, and a
 // three-column product page with a buy box.
-import { STRINGS } from './i18n.js';
-import { COLLECTIONS, RANGE_KEYS, facets, query, similar, text } from './catalog.js';
+import { STRINGS, ACC_CATS } from './i18n.js';
+import { COLLECTIONS, RANGE_KEYS, facets, query, similar, text, fold } from './catalog.js';
 import { MAX_QTY, validate } from './cart.js';
 
 export const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -61,6 +61,9 @@ function specText(p, key, lang) {
 const href = (params) => '/' + (Object.keys(params).length ? '?' + new URLSearchParams(params) : '');
 export const productHref = p => href({ modele: p.id });
 export const shopHref = (extra = {}) => href({ vue: 'boutique', ...extra });
+export const accHref = (extra = {}) => href({ vue: 'accessoires', ...extra });
+const SC_CATS = ['perf', 'city', 'compact'];
+const catHref = p => p.kind === 'accessory' ? accHref({ cat: p.category }) : shopHref({ cat: p.category });
 const pct = p => p.oldPrice ? Math.round((1 - p.price / p.oldPrice) * 100) : 0;
 
 function priceBlock(p, lang, cls = '') {
@@ -78,7 +81,7 @@ export function card(p, lang, { eager = false, sizes } = {}) {
   <div class="pcard-body">
     <span class="pcard-brand">${esc(p.brand)}</span>
     <h3 class="pcard-name"><a href="${productHref(p)}" data-nav>${esc(p.name)}</a></h3>
-    <ul class="pcard-specs">${specChips(p, lang)}</ul>
+    ${p.kind === 'accessory' ? `<p class="pcard-compat">${p.compatible ? `${I.check}${esc(M.compatible)} : ${esc(p.compatible)}` : esc(L.cats[p.category] || '')}</p>` : `<ul class="pcard-specs">${specChips(p, lang)}</ul>`}
     <div class="pcard-foot">
       ${priceBlock(p, lang)}
       <p class="pcard-ship ${p.inStock ? 'ok' : 'no'}">${p.inStock ? I.truck + esc(M.freeDelivery) : esc(L.product.outOfStock)}</p>
@@ -99,7 +102,9 @@ const shelf = (id, title, items, lang, more) => items.length ? `
 // ---------- Home ----------
 export function home(s) {
   const L = t(s.lang), M = L.m, lang = s.lang, P = s.products;
-  const ranked = query(P, { sort: 'recommended', pageSize: 999 }).all;
+  const ranked = query(P, { kind: 'scooter', sort: 'recommended', pageSize: 999 }).all;
+  const accs = query(P, { kind: 'accessory', sort: 'recommended', pageSize: 999 }).all;
+  const accCats = ACC_CATS.filter(c => accs.some(p => p.category === c));
   const inStock = ranked.filter(p => p.inStock);
   const minPrice = inStock.length ? Math.min(...inStock.map(p => p.price)) : 0;
   const cheap = [...inStock].sort((a, b) => a.price - b.price);
@@ -107,7 +112,7 @@ export function home(s) {
   const value = inStock.filter(COLLECTIONS.value);
   const cols = Object.keys(COLLECTIONS).map(k => ({ k, items: P.filter(COLLECTIONS[k]) })).filter(c => c.items.length);
   const usedImg = new Set();
-  const brands = [...new Set(P.map(p => p.brand).filter(Boolean))].sort((a, b) => a.localeCompare(b)).map(b => [b, P.filter(p => p.brand === b).length]);
+  const brands = [...new Set(ranked.map(p => p.brand).filter(Boolean))].sort((a, b) => a.localeCompare(b)).map(b => [b, ranked.filter(p => p.brand === b).length]);
   const tile = (k, [title, sub], items) => items.length ? `<a class="tile" href="${shopHref({ selection: k })}" data-nav>
       <span class="tile-text"><b>${esc(title)}</b><span>${esc(sub)}</span><small>${esc(M.from(money(Math.min(...items.map(p => p.price)), lang)))}</small><span class="tile-cta">${esc(M.tileCta)} ${I.chev}</span></span>
       <span class="tile-img">${pic((items.find(p => !usedImg.has(p.id) && usedImg.add(p.id)) || items[0]).images[0], '', { sizes: '200px' })}</span></a>` : '';
@@ -142,6 +147,8 @@ ${cols.length ? `<section class="wrap block" aria-labelledby="cats-title">
 ${shelf('stock-title', M.inStockNow, inStock.slice(0, 10), lang, shopHref({ stock: '1' }))}
 ${shelf('cheap-title', M.bestPrices, cheap.slice(0, 10), lang, shopHref({ stock: '1', tri: 'priceAsc' }))}
 
+${accessoriesBlock(s, accs, accCats)}
+
 ${brands.length ? `<section class="wrap block" aria-labelledby="brands-title">
   <header class="block-head"><h2 id="brands-title" class="h2">${esc(M.brands)}</h2></header>
   <ul class="brand-list">${brands.map(([b, n]) => `<li><a href="${shopHref({ marque: b })}" data-nav><b>${esc(b)}</b><small>${esc(M.models(n))}</small></a></li>`).join('')}</ul>
@@ -175,12 +182,17 @@ function crumbs(L, items) {
 export function catalog(s) {
   const L = t(s.lang), M = L.m, lang = s.lang, q = s.query;
   const res = query(s.products, q), f = facets(s.products, q);
-  const allBrands = [...new Set(s.products.map(p => p.brand))].filter(Boolean).sort((a, b) => a.localeCompare(b));
-  const cats = ['all', ...['perf', 'city', 'compact'].filter(c => s.products.some(p => p.category === c))];
+  const allBrands = [...new Set(s.products.filter(p => q.kind === 'all' || p.kind === q.kind).map(p => p.brand))].filter(Boolean).sort((a, b) => a.localeCompare(b));
+  const present = c => s.products.some(p => p.category === c);
+  const kindCats = q.kind === 'accessory' ? ACC_CATS.filter(present) : q.kind === 'scooter' ? SC_CATS.filter(present) : [...SC_CATS, ...ACC_CATS].filter(present);
+  const cats = ['all', ...kindCats];
+  const isAcc = q.kind === 'accessory', noAcc = isAcc && !s.products.some(p => p.kind === 'accessory');
   const chips = activeChips(s);
   const shown = res.items.length;
-  const title = q.collection !== 'all' && L.collections[q.collection] ? L.collections[q.collection][0] : q.category !== 'all' ? L.cats[q.category] : M.catTitle;
-  const trail = [[L.nav.shop, shopHref()]]; if (title !== M.catTitle) trail.push([title]);
+  const base = isAcc ? M.accTitle : q.kind === 'all' ? M.allResults : M.catTitle;
+  const title = q.collection !== 'all' && L.collections[q.collection] ? L.collections[q.collection][0] : q.category !== 'all' ? L.cats[q.category] : base;
+  const trail = [isAcc ? [M.accessories, accHref()] : [L.nav.shop, shopHref()]]; if (title !== base) trail.push([title]);
+  if (noAcc) return `${crumbs(L, trail)}<section class="wrap page-pad acc-soon" aria-labelledby="shop-title"><h1 id="shop-title" class="h1">${esc(M.accTitle)}</h1><p class="muted">${esc(M.accLead)}</p><div class="empty"><span class="empty-mark">${I.tool}</span><h2 class="h3">${esc(M.accEmpty)}</h2><p class="muted">${esc(M.accEmptyHint)}</p><a class="btn btn-wa" href="${esc(s.waLink(M.accAsk))}" target="_blank" rel="noopener">${I.wa} ${esc(M.accAsk)}</a></div></section>`;
   return `
 ${crumbs(L, trail)}
 <section class="wrap shop" aria-labelledby="shop-title">
@@ -190,7 +202,7 @@ ${crumbs(L, trail)}
       <fieldset class="fgroup"><legend>${esc(M.categories)}</legend>
         <ul class="cat-list">${cats.map(c => {
           const n = c === 'all' ? Object.values(f.categories).reduce((a, b) => a + b, 0) : (f.categories[c] || 0);
-          return `<li><button type="button" class="${q.category === c ? 'on' : ''}" data-cat="${c}" aria-pressed="${q.category === c}">${esc(c === 'all' ? M.allProducts : L.cats[c])}<span>${n}</span></button></li>`;
+          return `<li><button type="button" class="${q.category === c ? 'on' : ''}" data-cat="${c}" aria-pressed="${q.category === c}">${esc(c === 'all' ? (isAcc ? M.accessories : q.kind === 'scooter' ? M.scooters : M.allProducts) : L.cats[c])}<span>${n}</span></button></li>`;
         }).join('')}</ul></fieldset>
       <fieldset class="fgroup"><legend>${esc(L.catalog.availability)}</legend>
         <label class="switch"><input type="checkbox" data-stock${q.inStockOnly ? ' checked' : ''}><span></span>${esc(L.catalog.inStockOnly)}</label></fieldset>
@@ -256,7 +268,7 @@ export function product(s, p) {
   const off = pct(p);
   const wa = s.waLink((lang === 'ar' ? 'مرحباً، لدي سؤال حول ' : 'Bonjour, j’ai une question sur le modèle ') + p.name);
   return `
-${crumbs(L, [[L.nav.shop, shopHref()], [L.cats[p.category] || p.category, shopHref({ cat: p.category })], [p.name]])}
+${crumbs(L, [p.kind === 'accessory' ? [M.accessories, accHref()] : [L.nav.shop, shopHref()], [L.cats[p.category] || p.category, catHref(p)], [p.name]])}
 <section class="wrap pdp" aria-labelledby="pdp-name">
   <div class="gallery${p.images.length > 1 ? '' : ' single'}">
     ${p.images.length > 1 ? `<div class="thumbs" role="list">${p.images.map((im, i) => `<button type="button" role="listitem" class="thumb${i === img ? ' on' : ''}" data-goto="${i}" aria-label="${esc(L.product.photo(i + 1, p.images.length))}"${i === img ? ' aria-current="true"' : ''}><img src="${esc(im.thumb)}" alt="" width="64" height="80" loading="lazy" decoding="async"></button>`).join('')}</div>` : ''}
@@ -275,6 +287,7 @@ ${crumbs(L, [[L.nav.shop, shopHref()], [L.cats[p.category] || p.category, shopHr
     <div class="pdp-meta">${p.badge ? `<span class="tag">${tx(p.badge, lang)}</span>` : ''}<span class="muted">${esc(L.cats[p.category] || p.category)}</span></div>
     <div class="pdp-price-inline">${priceBlock(p, lang, 'price-l')}</div>
     ${p.shortDesc && text(p.shortDesc, lang) ? `<p class="pdp-lead">${tx(p.shortDesc, lang)}</p>` : ''}
+    ${p.compatible ? `<p class="pdp-compat">${I.check}<span><b>${esc(M.compatible)} :</b> ${esc(p.compatible)}</span></p>` : ''}
     ${keySpecs(p, lang) ? `<h2 class="h4">${esc(M.quickSpecs)}</h2><dl class="keyspecs">${keySpecs(p, lang)}</dl>` : ''}
     ${features.length ? `<ul class="bullets">${features.slice(0, 6).map(f => `<li>${I.check}<span>${esc(f)}</span></li>`).join('')}</ul>` : ''}
     <a class="link-more" href="#fiche" data-scroll>${esc(M.seeSpecs)} ${I.chev}</a>
@@ -311,7 +324,8 @@ ${crumbs(L, [[L.nav.shop, shopHref()], [L.cats[p.category] || p.category, shopHr
       </tbody></table></div>
   </section>` : ''}
 </div>
-${shelf('rel-title', L.product.related, similar(s.products, p, 10), lang, shopHref({ cat: p.category }))}
+${p.kind === 'scooter' ? shelf('acc-fit-title', M.accFit, compatibleAccessories(s.products, p), lang, accHref()) : ''}
+${shelf('rel-title', L.product.related, similar(s.products, p, 10), lang, catHref(p))}
 
 ${p.inStock ? `<div class="buybar" role="region" aria-label="${esc(L.product.add)}"><div>${priceBlock(p, lang)}<small>${esc(M.freeDelivery)} · ${esc(M.cod)}</small></div><button type="button" class="btn btn-cta" data-add-current>${I.bag} ${esc(L.product.add)}</button></div>` : ''}`;
 }
@@ -322,6 +336,7 @@ function fullSpecs(p, lang) {
   const push = (k, v) => { if (v && !seen.has(k)) { seen.add(k); rows.push([k, v]); } };
   push(L.spec.brand, p.brand);
   push(L.spec.category, L.cats[p.category] || p.category);
+  push(t(lang).m.compatible, p.compatible);
   push(L.spec.power, p.power);
   push(L.spec.speed, specText(p, 'speed', lang));
   push(L.spec.range, specText(p, 'range', lang));
@@ -439,9 +454,10 @@ export function header(s) {
   const v = s.route.view, q = s.query || {};
   const inShop = v === 'shop';
   const nav = [
-    [M.allProducts, shopHref(), inShop && q.category === 'all' && q.collection === 'all' && !q.inStockOnly && q.sort !== 'newest'],
+    [M.allProducts, shopHref(), inShop && q.kind !== 'accessory' && q.category === 'all' && q.collection === 'all' && !q.inStockOnly && q.sort !== 'newest'],
     [L.cats.perf, shopHref({ cat: 'perf' }), inShop && q.category === 'perf'],
     [L.cats.city, shopHref({ cat: 'city' }), inShop && q.category === 'city'],
+    [M.accessories, accHref(), inShop && q.kind === 'accessory'],
     [M.inStock, shopHref({ stock: '1' }), inShop && q.inStockOnly && q.category === 'all'],
     [M.deals, shopHref({ selection: 'value' }), inShop && q.collection === 'value'],
     [M.longRange, shopHref({ selection: 'longRange' }), inShop && q.collection === 'longRange'],
@@ -475,9 +491,30 @@ export function footer(s) {
   return `<div class="foot-trust"><ul class="wrap">${L.trust.map(([a, b], i) => `<li>${TRUST_ICONS[i]}<span><b>${esc(a)}</b><small>${esc(b)}</small></span></li>`).join('')}</ul></div>
 <div class="wrap foot-grid">
   <div class="foot-brand"><img src="/assets/logo-white.png" width="961" height="206" alt="HIDRISSI" loading="lazy"><p>${esc(F.tagline)}</p><p>${I.pin} ${esc(F.place)}</p></div>
-  <nav aria-label="${esc(F.shop)}"><h2>${esc(F.shop)}</h2><ul><li><a href="${shopHref()}" data-nav>${esc(M.allProducts)}</a></li>${cats.map(c => `<li><a href="${shopHref({ cat: c })}" data-nav>${esc(L.cats[c])}</a></li>`).join('')}<li><a href="${shopHref({ selection: 'value' })}" data-nav>${esc(M.deals)}</a></li></ul></nav>
+  <nav aria-label="${esc(F.shop)}"><h2>${esc(F.shop)}</h2><ul><li><a href="${shopHref()}" data-nav>${esc(M.allProducts)}</a></li>${cats.map(c => `<li><a href="${shopHref({ cat: c })}" data-nav>${esc(L.cats[c])}</a></li>`).join('')}<li><a href="${shopHref({ selection: 'value' })}" data-nav>${esc(M.deals)}</a></li><li><a href="${accHref()}" data-nav>${esc(M.accessories)}</a></li></ul></nav>
   <nav aria-label="${esc(F.service)}"><h2>${esc(F.service)}</h2><ul>${L.trust.map(([a]) => `<li>${esc(a)}</li>`).join('')}</ul></nav>
   <div><h2>Contact</h2><ul><li><a href="${esc(s.waLink(L.waIntro))}" target="_blank" rel="noopener">${I.wa} ${esc(F.wa)}</a></li><li><a href="https://share.google/KK0zyXkLZF3piDKKC" target="_blank" rel="noopener">${I.pin} ${esc(F.maps)}</a></li></ul></div>
 </div>
 <div class="wrap foot-base"><span>${esc(F.rights)}</span><span>${esc(M.noOnlinePay)} · ${esc(M.cod)}</span><button type="button" class="lang" data-lang>${esc(L.switchLang)}</button></div>`;
+}
+
+// Accessories whose "compatible" text names this scooter's model or brand.
+function compatibleAccessories(products, p) {
+  const name = fold(p.name), brand = fold(p.brand || '~');
+  return products.filter(a => a.kind === 'accessory' && a.compatible && (fold(a.compatible).includes(name) || fold(a.compatible).includes(brand) || /tous|toutes|universel|all/i.test(a.compatible))).slice(0, 10);
+}
+
+// Home: accessories department teaser. With no accessories yet it stays honest
+// ("coming soon" + WhatsApp request) instead of linking to empty categories.
+function accessoriesBlock(s, accs, cats) {
+  const L = t(s.lang), M = L.m, lang = s.lang;
+  if (!accs.length) return `<section class="wrap block" aria-labelledby="acc-title">
+  <div class="acc-banner"><span class="acc-ic">${I.tool}</span><div><h2 id="acc-title" class="h2">${esc(M.accTitle)}</h2><p>${esc(M.accLead)} ${esc(M.accEmpty)}</p></div>
+  <a class="btn btn-wa" href="${esc(s.waLink(M.accAsk))}" target="_blank" rel="noopener">${I.wa} ${esc(M.accAsk)}</a></div>
+</section>`;
+  return `<section class="wrap block" aria-labelledby="acc-title">
+  <header class="block-head"><h2 id="acc-title" class="h2">${esc(M.accTitle)}</h2><a class="see-all" href="${accHref()}" data-nav>${esc(M.seeAll)} ${I.chev}</a></header>
+  ${cats.length > 1 ? `<ul class="acc-cats">${cats.map(c => { const n = accs.filter(p => p.category === c); return `<li><a href="${accHref({ cat: c })}" data-nav><span class="acc-cat-img">${pic(n[0].images[0], '', { sizes: '96px' })}</span><span><b>${esc(L.cats[c])}</b><small>${esc(M.items(n.length))}</small></span></a></li>`; }).join('')}</ul>` : ''}
+  <div class="shelf">${accs.slice(0, 10).map(p => card(p, lang)).join('')}</div>
+</section>`;
 }

@@ -26,7 +26,7 @@ function parseRoute() {
   const u = new URLSearchParams(location.search);
   if (u.get('modele')) return { view: 'product', id: u.get('modele') };
   const v = u.get('vue');
-  if (v === 'boutique') return { view: 'shop' };
+  if (v === 'boutique' || v === 'accessoires') return { view: 'shop' };
   if (v === 'commande') return { view: 'checkout' };
   if (v === 'confirmation') return { view: 'done' };
   return { view: 'home' };
@@ -34,6 +34,8 @@ function parseRoute() {
 function queryFromUrl() {
   const u = new URLSearchParams(location.search), q = { ...DEFAULT_QUERY, min: {}, max: {}, brands: [] };
   const n = k => { const v = u.get(k); return v === null || v === '' || isNaN(+v) ? null : +v; };
+  // Departments: /?vue=boutique = scooters, /?vue=accessoires = accessories, &type=tout = both (search).
+  q.kind = u.get('vue') === 'accessoires' ? 'accessory' : u.get('type') === 'tout' ? 'all' : 'scooter';
   q.q = u.get('q') || ''; q.category = u.get('cat') || 'all'; q.sort = u.get('tri') || 'recommended';
   q.brands = u.getAll('marque'); q.inStockOnly = u.get('stock') === '1'; q.collection = u.get('selection') || 'all';
   q.condition = u.get('etat') || 'all'; q.priceMin = n('prixmin'); q.priceMax = n('prixmax'); q.page = Math.max(1, n('page') || 1);
@@ -41,7 +43,8 @@ function queryFromUrl() {
   return q;
 }
 function urlFromQuery(q) {
-  const u = new URLSearchParams({ vue: 'boutique' });
+  const u = new URLSearchParams({ vue: q.kind === 'accessory' ? 'accessoires' : 'boutique' });
+  if (q.kind === 'all') u.set('type', 'tout');
   if (q.q) u.set('q', q.q); if (q.category !== 'all') u.set('cat', q.category); if (q.sort !== 'recommended') u.set('tri', q.sort);
   q.brands.forEach(b => u.append('marque', b)); if (q.inStockOnly) u.set('stock', '1'); if (q.collection !== 'all') u.set('selection', q.collection);
   if (q.condition !== 'all') u.set('etat', q.condition); if (q.priceMin != null) u.set('prixmin', q.priceMin); if (q.priceMax != null) u.set('prixmax', q.priceMax);
@@ -76,13 +79,14 @@ function setMeta() {
   const v = S.route.view, p = v === 'product' && S.byId.get(S.route.id);
   const base = 'HIDRISSI', site = 'https://www.hidrissi.com';
   document.title = p ? `${p.name} — ${V.money(p.price, S.lang)} | ${base}`
+    : v === 'shop' && S.query.kind === 'accessory' ? `${L().m.accTitle} — ${L().m.accLead} | ${base}`
     : v === 'shop' ? `${L().catalog.title} — ${L().catalog.lead} | ${base}`
     : v === 'checkout' ? `${L().checkout.title} | ${base}`
     : v === 'done' ? `${L().done.title} | ${base}` : HOME_META.title;
   const desc = p ? [text(p.shortDesc, S.lang), p.power, p.speed, p.range, V.money(p.price, S.lang)].filter(Boolean).join(' · ') : HOME_META.desc;
   metaEl('meta[name="description"]', () => Object.assign(document.createElement('meta'), { name: 'description' })).content = desc;
   metaEl('link[rel="canonical"]', () => Object.assign(document.createElement('link'), { rel: 'canonical' })).href =
-    site + (p ? V.productHref(p) : v === 'shop' ? '/?vue=boutique' : '/');
+    site + (p ? V.productHref(p) : v === 'shop' ? (S.query.kind === 'accessory' ? '/?vue=accessoires' : '/?vue=boutique') : '/');
   metaEl('meta[name="robots"]', () => Object.assign(document.createElement('meta'), { name: 'robots' })).content =
     v === 'checkout' || v === 'done' ? 'noindex' : 'index, follow, max-image-preview:large';
   document.body.dataset.view = v;
@@ -172,8 +176,8 @@ function renderSearch() {
 }
 function pickSuggestion(i) {
   const it = S.suggestions[i]; closePanel('#search');
-  if (!it) return go(urlFromQuery({ ...DEFAULT_QUERY, q: S.searchTerm }));
-  if (it.type === 'model') go(V.productHref({ id: it.id })); else go(urlFromQuery({ ...DEFAULT_QUERY, brands: [it.label] }));
+  if (!it) return go(urlFromQuery({ ...DEFAULT_QUERY, kind: 'all', q: S.searchTerm }));
+  if (it.type === 'model') go(V.productHref({ id: it.id })); else go(urlFromQuery({ ...DEFAULT_QUERY, kind: 'all', brands: [it.label] }));
 }
 
 // ---------- Gallery & lightbox ----------
@@ -287,7 +291,7 @@ document.addEventListener('click', e => {
   if ('lang' in d) { S.lang = S.lang === 'fr' ? 'ar' : 'fr'; try { store.setItem('hidrissi-lang', S.lang); } catch {} render(); $('#search [data-i18n-title]').textContent = L().search.title; $('#search-input').placeholder = L().search.placeholder; return; }
   if ('cat' in d) { setQuery({ category: d.cat }); return; }
   if ('more' in d) { setQuery({ page: S.query.page + 1 }, { resetPage: false }); return; }
-  if ('reset' in d) { S.query = { ...DEFAULT_QUERY, min: {}, max: {}, brands: [], sort: S.query.sort }; history.replaceState({}, '', urlFromQuery(S.query)); patchShop(); return; }
+  if ('reset' in d) { S.query = { ...DEFAULT_QUERY, min: {}, max: {}, brands: [], sort: S.query.sort, kind: S.query.kind }; history.replaceState({}, '', urlFromQuery(S.query)); patchShop(); return; }
   if ('unset' in d) {
     const k = d.unset, q = { ...S.query, min: { ...S.query.min }, max: { ...S.query.max } };
     if (k.startsWith('brand:')) q.brands = q.brands.filter(b => b !== k.slice(6));

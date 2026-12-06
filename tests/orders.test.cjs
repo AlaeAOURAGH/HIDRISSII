@@ -69,3 +69,11 @@ test('cart orders reject sold-out models, too many lines and merged quantities a
   if(out)cases.push([{id:out.id,qty:1}]);
   for(const items of cases){const r=res();await intake(request({...input(),items},{headers:{'x-forwarded-for':randomUUID()}}),r);assert.equal(r.code,400);}
 });
+test('accessories from data/accessoires.json are orderable and re-priced on the server',async()=>{
+  const accs=require('../data/accessoires.json'), acc={id:'test-acc-'+randomUUID(),name:'Casque test',price:350,in_stock:true,images:[]};
+  accs.push(acc);const path=require.resolve('../api/order-new');delete require.cache[path];
+  const fresh=require('../api/order-new'),saved=store.save,env=process.env.BLOB_READ_WRITE_TOKEN;let captured;
+  process.env.BLOB_READ_WRITE_TOKEN='test';store.save=async o=>{captured=o;return o;};
+  try{const r=res();await fresh(request({...input(),product:acc.name,qty:'1',price:1}),r);assert.equal(r.code,201);assert.equal(captured.unitPrice,350);assert.equal(captured.total,350);}
+  finally{accs.splice(accs.indexOf(acc),1);delete require.cache[path];store.save=saved;if(env===undefined)delete process.env.BLOB_READ_WRITE_TOKEN;else process.env.BLOB_READ_WRITE_TOKEN=env;}
+});

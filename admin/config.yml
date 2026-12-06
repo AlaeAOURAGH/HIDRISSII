@@ -97,3 +97,83 @@ collections:
       - {name: range_i18n, widget: hidden}
       - {name: specs, widget: hidden}
       - {name: image_meta, widget: hidden}
+  - name: accessoires
+    label: Mes accessoires
+    label_singular: Accessoire
+    description: 'Casques, pièces, chargeurs, antivols… Cliquez sur Nouvel accessoire pour en ajouter un. Enregistrez pour mettre à jour le site.'
+    icon: construction
+    file: data/accessoires.json
+    identifier_field: name
+    create: true
+    delete: true
+    duplicate: true
+    editor:
+      preview: false
+    summary: "{{name}} — {{price}} dh · {{in_stock | ternary('En stock', 'Rupture de stock')}}"
+    thumbnail: images.*
+    sortable_fields: [name, price, category, in_stock]
+    table_columns:
+      - {field: name, label: Accessoire}
+      - {field: price, label: Prix (dh)}
+      - {field: in_stock, label: En stock}
+      - {field: category, label: Catégorie}
+    view_filters:
+      - {label: Disponibles à la vente, field: in_stock, pattern: true}
+      - {label: En rupture de stock, field: in_stock, pattern: false}
+    fields:
+      - {name: name, label: Nom de l’accessoire, widget: string, hint: 'Exemple : Casque urbain avec visière. Ce nom est visible par les clients.'}
+      - {name: price, label: Prix de vente (dh), widget: number, value_type: float, min: 0, hint: 'Écrivez uniquement le montant. Exemple : 350.'}
+      - {name: in_stock, label: Disponible à la vente, widget: boolean, default: true}
+      - name: images
+        label: Photos
+        widget: list
+        min: 1
+        hint: 'La première photo est la photo principale. Fond clair conseillé, sans texte sur la photo.'
+        field: {name: image, label: Photo, widget: image, choose_url: false}
+      - name: category
+        label: Catégorie
+        widget: select
+        default: acc-other
+        options:
+          - {label: Casques, value: acc-helmet}
+          - {label: Sécurité & éclairage, value: acc-safety}
+          - {label: Pièces détachées, value: acc-parts}
+          - {label: Pneus & chambres à air, value: acc-tires}
+          - {label: Chargeurs & batteries, value: acc-charge}
+          - {label: Antivols, value: acc-lock}
+          - {label: Sacs & supports, value: acc-bags}
+          - {label: Autres accessoires, value: acc-other}
+      - {name: brand, label: Marque (facultatif), widget: string, required: false}
+      - {name: compatible, label: Compatible avec (facultatif), widget: string, required: false, hint: 'Exemple : DEIMOS, KEPOW MAX — ou « Tous modèles ». L’accessoire apparaîtra aussi sur la page de ces trottinettes.'}
+      - name: short_desc
+        label: Petit texte de présentation
+        widget: object
+        fields:
+          - {name: fr, label: Texte en français, widget: text}
+          - {name: ar, label: Texte en arabe (facultatif), widget: text, required: false}
+      - name: desc
+        label: Description détaillée
+        widget: object
+        collapsed: true
+        required: false
+        fields:
+          - {name: fr, label: Description en français, widget: text, required: false}
+          - {name: ar, label: Description en arabe (facultatif), widget: text, required: false}
+      - name: features
+        label: Points forts (facultatif)
+        widget: object
+        collapsed: true
+        required: false
+        fields:
+          - {name: fr, label: Points forts en français, widget: list, required: false}
+          - {name: ar, label: Points forts en arabe, widget: list, required: false}
+      - name: badge
+        label: Étiquette promotionnelle (facultatif)
+        widget: object
+        collapsed: true
+        required: false
+        fields:
+          - {name: fr, label: Étiquette en français, widget: string, required: false}
+          - {name: ar, label: Étiquette en arabe, widget: string, required: false}
+      - {name: id, label: Référence automatique, widget: uuid, readonly: true, hint: 'Créée automatiquement. Vous n’avez rien à saisir.'}
+      - {name: image_meta, widget: hidden}
