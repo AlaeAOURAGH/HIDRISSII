@@ -133,7 +133,7 @@ fieldset { border: 0; min-width: 0; }
 /* ---------- Home ---------- */
 .home-top { display: grid; grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr); gap: 16px; padding-top: 16px; }
 .hero { position: relative; border-radius: var(--r-xl); overflow: hidden; background: var(--navy); color: #fff; min-height: 400px; display: flex; align-items: flex-end; }
-.hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% 40%; }
+.hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 78% 60%; }
 [dir="rtl"] .hero-img { transform: scaleX(-1); }
 .hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(11, 23, 38, .92) 0%, rgba(11, 23, 38, .7) 42%, rgba(11, 23, 38, 0) 75%); }
 [dir="rtl"] .hero::after { transform: scaleX(-1); }
@@ -658,9 +658,10 @@ fieldset > .row2:last-child { margin-bottom: 0; }
 .pcard-compat .i { width: 14px; height: 14px; color: var(--ok); vertical-align: -2px; margin-inline-end: 3px; }
 .pdp-compat { display: flex; gap: 8px; align-items: flex-start; padding: 10px 12px; background: var(--ok-bg); border-radius: var(--r); font-size: 14px; color: var(--ink); }
 .pdp-compat .i { width: 18px; height: 18px; color: var(--ok); margin-top: 1px; }
-.acc-banner { display: flex; align-items: center; gap: 18px; padding: 22px 24px; background: var(--surface); border: 1px dashed var(--line-2); border-radius: var(--r-xl); }
+.acc-banner { display: flex; align-items: center; gap: 18px; padding: 32px 28px; color: #fff; background: var(--navy) url(/assets/deco/studio-dark-1376.webp) center / cover no-repeat; border-radius: var(--r-xl); }
 .acc-banner > div { flex: 1; display: grid; gap: 4px; }
-.acc-banner p { color: var(--ink-2); }
+.acc-banner p { color: var(--on-navy-2); }
+.acc-banner .acc-ic { background: rgba(212, 162, 76, .16); color: var(--gold); }
 .acc-ic { width: 56px; height: 56px; flex: none; display: grid; place-items: center; border-radius: 50%; background: var(--gold-soft); color: var(--gold-dark); }
 .acc-ic .i { width: 28px; height: 28px; }
 .acc-cats { display: flex; gap: 10px; overflow-x: auto; scrollbar-width: none; margin-bottom: 14px; padding-bottom: 2px; }

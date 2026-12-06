@@ -100,6 +100,9 @@ const shelf = (id, title, items, lang, more) => items.length ? `
 </section>` : '';
 
 // ---------- Home ----------
+// Lifestyle photos for the "shop by use" tiles; other collections fall back to a model photo.
+const COLLECTION_PHOTOS = { performance: 'ride-coast', urban: 'city-tram', longRange: 'desert-road', lightweight: 'fold-backpack', value: 'fold-backpack' };
+
 export function home(s) {
   const L = t(s.lang), M = L.m, lang = s.lang, P = s.products;
   const ranked = query(P, { kind: 'scooter', sort: 'recommended', pageSize: 999 }).all;
@@ -119,7 +122,7 @@ export function home(s) {
   return `
 <section class="wrap home-top" aria-labelledby="hero-title">
   <div class="hero">
-    <img class="hero-img" src="/assets/hero-studio-v3.webp" width="1536" height="1024" alt="" fetchpriority="high" decoding="async">
+    <img class="hero-img" src="/assets/deco/hero-night-1376.webp" srcset="/assets/deco/hero-night-640.webp 640w, /assets/deco/hero-night-1376.webp 1376w" sizes="(min-width: 1024px) 66vw, 100vw" width="1376" height="768" alt="" fetchpriority="high" decoding="async">
     <div class="hero-text">
       <p class="hero-kicker">${esc(M.heroKicker)}</p>
       <h1 id="hero-title" class="hero-title">${esc(M.heroTitle)}</h1>
@@ -138,9 +141,11 @@ ${cols.length ? `<section class="wrap block" aria-labelledby="cats-title">
   <header class="block-head"><h2 id="cats-title" class="h2">${esc(M.shopBy)}</h2></header>
   <ul class="cat-tiles">${cols.map(c => {
     // Each tile shows a different model so the row reads as distinct choices.
-    const pick = c.items.find(p => p.inStock && !usedImg.has(p.id)) || c.items.find(p => !usedImg.has(p.id)) || c.items[0]; usedImg.add(pick.id);
-    const [name, desc] = L.collections[c.k]; const img = pick.images[0];
-    return `<li><a class="cat-tile" href="${shopHref({ selection: c.k })}" data-nav><span class="cat-img">${pic(img, '', { sizes: '220px' })}</span><b>${esc(name)}</b><small>${esc(desc)}</small><span class="cat-count">${esc(M.models(c.items.length))}</span></a></li>`;
+    const [name, desc] = L.collections[c.k], photo = !usedImg.has(COLLECTION_PHOTOS[c.k]) && COLLECTION_PHOTOS[c.k]; if (photo) usedImg.add(photo);
+    let media;
+    if (photo) media = `<img src="/assets/deco/${photo}-640.webp" width="640" height="478" alt="" loading="lazy" decoding="async">`;
+    else { const pick = c.items.find(p => p.inStock && !usedImg.has(p.id)) || c.items.find(p => !usedImg.has(p.id)) || c.items[0]; usedImg.add(pick.id); media = pic(pick.images[0], '', { sizes: '220px' }); }
+    return `<li><a class="cat-tile${photo ? ' photo' : ''}" href="${shopHref({ selection: c.k })}" data-nav><span class="cat-img">${media}</span><b>${esc(name)}</b><small>${esc(desc)}</small><span class="cat-count">${esc(M.models(c.items.length))}</span></a></li>`;
   }).join('')}</ul>
 </section>` : ''}
 
