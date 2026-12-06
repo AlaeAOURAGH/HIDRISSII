@@ -15,7 +15,7 @@ const data = JSON.parse(await readFile(path.join(ROOT, 'dist/data/products.json'
 const products = normalizeCatalog(data);
 const state = {
   lang: 'fr', products, byId: new Map(products.map(p => [p.id, p])), cart: [], route: { view: 'home' },
-  waLink: msg => 'https://wa.me/' + (data.waNumberDefault || '212606555567') + '?text=' + encodeURIComponent(msg)
+  waLink: msg => 'https://wa.me/' + (data.waNumberDefault || '212660895187') + '?text=' + encodeURIComponent(msg)
 };
 
 const esc = V.esc;
@@ -55,7 +55,7 @@ const graph = [
   }))
 ];
 const jsonld = `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c')}</script>`;
-const noscript = `<noscript><section class="wrap page-pad"><h2>${esc(STRINGS.fr.catalog.title)}</h2><ul>${products.map(p => `<li><a href="/?modele=${encodeURIComponent(p.id)}">${esc(p.name)}</a> — ${p.inStock ? dh(p.price) + ' dh' : p.onRequest ? 'Prix sur demande' : 'Rupture de stock'} · ${esc(p.power)} · ${esc(p.range)}</li>`).join('')}</ul><p>WhatsApp : +${esc(data.waNumberDefault || '212606555567')}</p></section></noscript>`;
+const noscript = `<noscript><section class="wrap page-pad"><h2>${esc(STRINGS.fr.catalog.title)}</h2><ul>${products.map(p => `<li><a href="/?modele=${encodeURIComponent(p.id)}">${esc(p.name)}</a> — ${p.inStock ? dh(p.price) + ' dh' : p.onRequest ? 'Prix sur demande' : 'Rupture de stock'} · ${esc(p.power)} · ${esc(p.range)}</li>`).join('')}</ul><p>WhatsApp : +${esc(data.waNumberDefault || '212660895187')}</p></section></noscript>`;
 
 const build = Date.now().toString(36);
 let html = await readFile(path.join(ROOT, 'store/index.template.html'), 'utf8');

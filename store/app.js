@@ -16,7 +16,7 @@ const S = {
   route: { view: 'home' }, query: { ...DEFAULT_QUERY }, image: 0, qty: 1, color: '',
   form: { name: '', phone: '', city: '', address: '', note: '' }, errors: {}, orderError: '', submitting: false, orderId: '', orderPrint: '',
   lastOrder: (() => { try { return JSON.parse(sessionStorage.getItem('hidrissi-last-order') || 'null'); } catch { return null; } })(),
-  wa: '212606555567', searchTerm: '', searchIndex: -1, suggestions: []
+  wa: '212660895187', searchTerm: '', searchIndex: -1, suggestions: []
 };
 S.waLink = msg => 'https://wa.me/' + S.wa + '?text=' + encodeURIComponent(msg);
 const L = () => STRINGS[S.lang];
@@ -119,7 +119,7 @@ async function load() {
     const data = await r.json();
     S.products = normalizeCatalog(data);
     S.byId = new Map(S.products.map(p => [p.id, p]));
-    if (data.waNumberDefault && S.wa === '212606555567') S.wa = String(data.waNumberDefault);
+    if (data.waNumberDefault && S.wa === '212660895187') S.wa = String(data.waNumberDefault);
     S.loaded = true;
   } catch { S.loaded = true; S.loadError = true; }
   onRoute({ keepScroll: true });
