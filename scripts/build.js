@@ -58,7 +58,7 @@ fs.writeFileSync('products.json', JSON.stringify(legacy, null, 2) + '\n');
 // The storefront (store/) is static: dist/index.html is prerendered from the
 // same view code the browser runs. Admin, data and media are copied as-is.
 fs.mkdirSync('dist', { recursive: true });
-for (const item of ['data','admin','img','assets','robots.txt','sitemap.xml']) fs.cpSync(item, path.join('dist', item), { recursive: true });
+for (const item of ['data','admin','img','assets']) fs.cpSync(item, path.join('dist', item), { recursive: true });
 fs.writeFileSync('dist/data/products.json', JSON.stringify(catalog, null, 2) + '\n');
 if (fs.existsSync('uploads')) fs.cpSync('uploads', 'dist/uploads', { recursive: true });
 execFileSync(process.execPath, ['scripts/build-store.mjs'], { stdio: 'inherit' });

@@ -1,7 +1,7 @@
 // Browser controller: routing (query-string routes, so old ?modele= links keep
 // working), state, events, and DOM updates. Rendering lives in views.js.
 import { STRINGS } from './i18n.js';
-import { DEFAULT_QUERY, RANGE_KEYS, normalizeCatalog, suggest } from './catalog.js';
+import { DEFAULT_QUERY, RANGE_KEYS, normalizeCatalog, suggest, text } from './catalog.js';
 import * as Cart from './cart.js';
 import * as V from './views.js';
 
@@ -67,14 +67,25 @@ function onRoute({ keepScroll = false, hash = location.hash } = {}) {
 }
 
 // ---------- Rendering ----------
+// The prerendered home tags are the defaults; each view replaces them so a
+// product URL has its own title, description and canonical.
+const metaEl = (sel, make) => document.head.querySelector(sel) || document.head.appendChild(make());
+const HOME_META = { title: document.title, desc: document.querySelector('meta[name="description"]')?.content || '' };
 function setMeta() {
   document.documentElement.lang = S.lang; document.documentElement.dir = L().dir;
-  const p = S.route.view === 'product' && S.byId.get(S.route.id);
-  const base = 'HIDRISSI';
+  const v = S.route.view, p = v === 'product' && S.byId.get(S.route.id);
+  const base = 'HIDRISSI', site = 'https://www.hidrissi.com';
   document.title = p ? `${p.name} — ${V.money(p.price, S.lang)} | ${base}`
-    : S.route.view === 'shop' ? `${L().catalog.title} — ${L().catalog.lead} | ${base}`
-    : S.route.view === 'checkout' ? `${L().checkout.title} | ${base}` : document.title;
-  document.body.dataset.view = S.route.view;
+    : v === 'shop' ? `${L().catalog.title} — ${L().catalog.lead} | ${base}`
+    : v === 'checkout' ? `${L().checkout.title} | ${base}`
+    : v === 'confirmation' ? `${L().done.title} | ${base}` : HOME_META.title;
+  const desc = p ? [text(p.shortDesc, S.lang), p.power, p.speed, p.range, V.money(p.price, S.lang)].filter(Boolean).join(' · ') : HOME_META.desc;
+  metaEl('meta[name="description"]', () => Object.assign(document.createElement('meta'), { name: 'description' })).content = desc;
+  metaEl('link[rel="canonical"]', () => Object.assign(document.createElement('link'), { rel: 'canonical' })).href =
+    site + (p ? V.productHref(p) : v === 'shop' ? '/?vue=boutique' : '/');
+  metaEl('meta[name="robots"]', () => Object.assign(document.createElement('meta'), { name: 'robots' })).content =
+    v === 'checkout' || v === 'confirmation' ? 'noindex' : 'index, follow, max-image-preview:large';
+  document.body.dataset.view = v;
 }
 function render() {
   setMeta();

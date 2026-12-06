@@ -72,4 +72,13 @@ html = html.replaceAll('__BUILD__', build);
 await mkdir(path.join(ROOT, 'dist'), { recursive: true });
 await writeFile(path.join(ROOT, 'dist/index.html'), html);
 await cp(path.join(ROOT, 'store'), path.join(ROOT, 'dist/store'), { recursive: true, filter: src => !src.endsWith('.template.html') });
+// Sitemap and robots follow the live domain and list every model page.
+const urls = ['/', '/?vue=boutique', ...products.map(p => '/?modele=' + encodeURIComponent(p.id))];
+const xmlEsc = s => s.replace(/&/g, '&amp;');
+await writeFile(path.join(ROOT, 'dist/sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls.map(u => `  <url><loc>${xmlEsc(SITE + u)}</loc><changefreq>weekly</changefreq><priority>${u === '/' ? '1.0' : '0.8'}</priority></url>`).join('\n')}
+</urlset>
+`);
+await writeFile(path.join(ROOT, 'dist/robots.txt'), `User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /admin/\n\nSitemap: ${SITE}/sitemap.xml\n`);
 console.log(`Storefront: ${products.length} products (${inStock.length} in stock), ${(html.length / 1024).toFixed(0)} KB index.html`);
