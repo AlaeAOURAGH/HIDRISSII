@@ -469,7 +469,7 @@ export function header(s) {
     <div class="topbar-end"><a href="${esc(s.waLink(L.waIntro))}" target="_blank" rel="noopener">${I.wa} WhatsApp</a><button type="button" class="lang" data-lang lang="${s.lang === 'fr' ? 'ar' : 'fr'}">${esc(L.switchLang)}</button></div>
   </div></div>
   <div class="mainbar"><div class="wrap mainbar-row">
-    <a class="brand" href="/" data-nav aria-label="HIDRISSI — ${esc(L.nav.home)}"><img src="/assets/logo-white.png" width="961" height="206" alt="HIDRISSI"></a>
+    <a class="brand" href="/" data-nav aria-label="HIDRISSI — ${esc(L.nav.home)}"><img src="/assets/logo-dark.png" width="961" height="206" alt="HIDRISSI"></a>
     <button type="button" class="hsearch" data-open-search aria-label="${esc(L.nav.search)}">${I.search}<span>${esc(M.searchPh)}</span><kbd>/</kbd><i class="hsearch-go">${I.search}</i></button>
     <a class="hlink" href="/#showroom" data-nav>${I.pin}<span><small>${esc(L.nav.showroom)}</small><b>${esc(L.footer.place)}</b></span></a>
     <button type="button" class="lang lang-m" data-lang lang="${s.lang === 'fr' ? 'ar' : 'fr'}">${esc(s.lang === 'fr' ? 'ع' : 'FR')}</button>
