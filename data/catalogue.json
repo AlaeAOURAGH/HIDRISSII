@@ -1,5 +1,31 @@
 [
   {
+    "name": "SMART GYRO",
+    "price": 5700,
+    "in_stock": true,
+    "images": [
+      "/uploads/WhatsApp Image 2026-12-06 at 14.36.51.jpeg",
+      "/uploads/WhatsApp Image 2026-12-06 at 14.36.51.jpeg",
+      "/uploads/WhatsApp Image 2026-12-06 at 14.36.51.jpeg"
+    ],
+    "brand": "ROCKWAY GT",
+    "category": "city",
+    "power": "1800W",
+    "speed": "45km",
+    "range": "60km",
+    "short_desc": {
+      "fr": "Légére ; rapide ; et faite pour toi",
+      "ar": "خفيفة سريعة و مصممة لاجلك"
+    },
+    "desc": {
+      "fr": "",
+      "ar": ""
+    },
+    "features": null,
+    "badge": null,
+    "id": "9fbb13a0-28ea-4170-a4b8-641bcfba0393"
+  },
+  {
     "name": "WATHIUM BLADE",
     "price": 5300,
     "in_stock": false,
@@ -1586,32 +1612,6 @@
         "h": 1600
       }
     }
-  },
-  {
-    "name": "SMART GYRO",
-    "price": 5700,
-    "in_stock": true,
-    "images": [
-      "/uploads/WhatsApp Image 2026-12-06 at 14.36.51.jpeg",
-      "/uploads/WhatsApp Image 2026-12-06 at 14.36.51.jpeg",
-      "/uploads/WhatsApp Image 2026-12-06 at 14.36.51.jpeg"
-    ],
-    "brand": "ROCKWAY GT",
-    "category": "city",
-    "power": "1800W",
-    "speed": "45km",
-    "range": "60km",
-    "short_desc": {
-      "fr": "Légére ; rapide ; et faite pour toi",
-      "ar": "خفيفة سريعة و مصممة لاجلك"
-    },
-    "desc": {
-      "fr": "",
-      "ar": ""
-    },
-    "features": null,
-    "badge": null,
-    "id": "9fbb13a0-28ea-4170-a4b8-641bcfba0393"
   },
   {
     "name": "HONEY WHALE",
