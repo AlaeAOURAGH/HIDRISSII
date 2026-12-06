@@ -78,13 +78,13 @@ function setMeta() {
   document.title = p ? `${p.name} — ${V.money(p.price, S.lang)} | ${base}`
     : v === 'shop' ? `${L().catalog.title} — ${L().catalog.lead} | ${base}`
     : v === 'checkout' ? `${L().checkout.title} | ${base}`
-    : v === 'confirmation' ? `${L().done.title} | ${base}` : HOME_META.title;
+    : v === 'done' ? `${L().done.title} | ${base}` : HOME_META.title;
   const desc = p ? [text(p.shortDesc, S.lang), p.power, p.speed, p.range, V.money(p.price, S.lang)].filter(Boolean).join(' · ') : HOME_META.desc;
   metaEl('meta[name="description"]', () => Object.assign(document.createElement('meta'), { name: 'description' })).content = desc;
   metaEl('link[rel="canonical"]', () => Object.assign(document.createElement('link'), { rel: 'canonical' })).href =
     site + (p ? V.productHref(p) : v === 'shop' ? '/?vue=boutique' : '/');
   metaEl('meta[name="robots"]', () => Object.assign(document.createElement('meta'), { name: 'robots' })).content =
-    v === 'checkout' || v === 'confirmation' ? 'noindex' : 'index, follow, max-image-preview:large';
+    v === 'checkout' || v === 'done' ? 'noindex' : 'index, follow, max-image-preview:large';
   document.body.dataset.view = v;
 }
 function render() {
@@ -102,7 +102,7 @@ function render() {
 }
 function renderCart() { $('#cart-panel').innerHTML = V.cartDrawer(S); const c = $('[data-cart-count]'); if (c) { const n = Cart.validate(S.cart, S.byId).count; c.textContent = n; c.classList.toggle('zero', !n); } }
 function patchShop() {
-  const y = scrollY; $('#view').innerHTML = V.catalog(S); observeReveals(); window.scrollTo(0, y);
+  const y = scrollY; $('#site-header').innerHTML = V.header(S); $('#view').innerHTML = V.catalog(S); observeReveals(); window.scrollTo(0, y);
   if (document.body.classList.contains('filters-open')) document.body.classList.add('filters-open');
 }
 
@@ -370,7 +370,7 @@ document.addEventListener('keydown', e => {
   }
 });
 document.addEventListener('click', e => { if (e.target.matches('.scrim')) { closePanel('#cart'); closePanel('#search'); document.body.classList.remove('filters-open', 'locked'); } });
-document.addEventListener('error', e => { if (e.target.tagName === 'IMG' && !e.target.dataset.failed) { e.target.dataset.failed = '1'; e.target.closest('.plate, .slide, .line-img, .spot-media')?.classList.add('img-failed'); } }, true);
+document.addEventListener('error', e => { if (e.target.tagName === 'IMG' && !e.target.dataset.failed) { e.target.dataset.failed = '1'; e.target.closest('.plate, .slide, .line-img, .tile-img, .cat-img')?.classList.add('img-failed'); } }, true);
 addEventListener('popstate', () => onRoute({ keepScroll: false }));
 addEventListener('storage', e => { if (e.key === 'hidrissi-cart-v1') { S.cart = Cart.load(store); render_keep(); } });
 

@@ -166,3 +166,41 @@ export const STRINGS = {
     waIntro: 'مرحباً هدريسي، أريد بعض المعلومات.'
   }
 };
+
+// Marketplace layout copy (header, home shelves, cards, product buy box).
+STRINGS.fr.m = {
+  utility: ['Livraison offerte partout au Maroc', 'Paiement à la livraison', 'Garantie 12 mois', 'Showroom à Aïn Aouda'],
+  searchPh: 'Rechercher une trottinette, une marque…', allProducts: 'Tous les produits',
+  deals: 'Moins de 3 500 dh', inStock: 'En stock', newest: 'Nouveautés', longRange: 'Longue autonomie',
+  heroKicker: 'Trottinettes électriques · Maroc',
+  heroTitle: 'Votre trottinette électrique, livrée chez vous.', heroLead: 'Livraison offerte partout au Maroc. Vous payez à la réception, après vérification.',
+  heroCta: 'Voir les trottinettes', from: p => 'Dès ' + p,
+  tileValue: ['Petits prix', 'Moins de 3 500 dh'], tilePerf: ['Performance', 'Double moteur, grande vitesse'], tileCta: 'Voir la sélection',
+  shopBy: 'Achetez par usage', inStockNow: 'Disponibles maintenant', bestPrices: 'Les meilleurs prix', brands: 'Nos marques', allModels: 'Tous nos modèles',
+  seeAll: 'Voir tout', seeAllN: n => 'Voir les ' + n + ' modèles',
+  showroomKicker: 'Showroom & atelier', showroomTitle: 'Venez essayer avant d’acheter', showroomText: 'Notre showroom d’Aïn Aouda, près de Rabat : voyez, touchez et essayez les modèles. Chaque trottinette est préparée dans notre atelier avant livraison.',
+  directions: 'Itinéraire', freeDelivery: 'Livraison offerte', cod: 'Paiement à la livraison', codLong: 'Payez en espèces à la réception',
+  shipLong: 'Livraison offerte partout au Maroc', warranty: 'Garantie 12 mois · atelier & SAV', soldBy: 'Vendu et expédié par', seller: 'HIDRISSI',
+  quickSpecs: 'En bref', seeSpecs: 'Voir la fiche technique', description: 'Description', unavailable: 'Indisponible', viewModel: 'Voir le modèle',
+  results: n => n + (n > 1 ? ' résultats' : ' résultat'), sortBy: 'Trier par', catTitle: 'Trottinettes électriques', categories: 'Catégories',
+  steps: ['Panier', 'Livraison', 'Confirmation'], noOnlinePay: 'Aucun paiement en ligne', off: n => '−' + n + ' %', models: n => n + (n > 1 ? ' modèles' : ' modèle'),
+  qtyLabel: 'Qté', secure: 'Commande sécurisée · confirmée par téléphone'
+};
+STRINGS.ar.m = {
+  utility: ['توصيل مجاني لكل أنحاء المغرب', 'الدفع عند الاستلام', 'ضمان 12 شهراً', 'معرض في عين عودة'],
+  searchPh: 'ابحث عن سكوتر أو ماركة…', allProducts: 'كل المنتجات',
+  deals: 'أقل من 3500 درهم', inStock: 'متوفر', newest: 'الجديد', longRange: 'مدى طويل',
+  heroKicker: 'سكوترات كهربائية · المغرب',
+  heroTitle: 'سكوترك الكهربائي، يصلك حتى باب منزلك.', heroLead: 'توصيل مجاني لكل أنحاء المغرب. تدفع عند الاستلام بعد التحقق.',
+  heroCta: 'تصفّح السكوترات', from: p => 'ابتداءً من ' + p,
+  tileValue: ['أسعار صغيرة', 'أقل من 3500 درهم'], tilePerf: ['أداء عالٍ', 'محرك مزدوج وسرعة كبيرة'], tileCta: 'شاهد التشكيلة',
+  shopBy: 'تسوّق حسب الاستعمال', inStockNow: 'متوفر الآن', bestPrices: 'أفضل الأسعار', brands: 'ماركاتنا', allModels: 'كل الموديلات',
+  seeAll: 'عرض الكل', seeAllN: n => 'عرض ' + n + ' موديل',
+  showroomKicker: 'المعرض والورشة', showroomTitle: 'جرّب قبل أن تشتري', showroomText: 'معرضنا في عين عودة قرب الرباط: شاهد الموديلات وجرّبها. كل سكوتر يُجهَّز في ورشتنا قبل التوصيل.',
+  directions: 'الاتجاهات', freeDelivery: 'توصيل مجاني', cod: 'الدفع عند الاستلام', codLong: 'ادفع نقداً عند الاستلام',
+  shipLong: 'توصيل مجاني لكل أنحاء المغرب', warranty: 'ضمان 12 شهراً · ورشة وخدمة ما بعد البيع', soldBy: 'يُباع ويُشحن من طرف', seller: 'هدريسي',
+  quickSpecs: 'باختصار', seeSpecs: 'عرض المواصفات الكاملة', description: 'الوصف', unavailable: 'غير متوفر', viewModel: 'عرض الموديل',
+  results: n => n + ' نتيجة', sortBy: 'ترتيب حسب', catTitle: 'سكوترات كهربائية', categories: 'الفئات',
+  steps: ['السلة', 'التوصيل', 'التأكيد'], noOnlinePay: 'لا دفع عبر الإنترنت', off: n => '−' + n + '٪', models: n => n + ' موديل',
+  qtyLabel: 'الكمية', secure: 'طلب آمن · يُؤكَّد عبر الهاتف'
+};
