@@ -43,24 +43,31 @@
   },
   {
     "name": "CN Gacela Vigor 401",
-    "price": 0,
+    "price": 16300,
     "in_stock": true,
     "images": [
       "/uploads/gacela-vigor-401-showroom.webp"
     ],
     "brand": "CN Gacela",
     "category": "city",
+    "power": "",
+    "speed": "",
+    "range": "",
     "short_desc": {
       "fr": "Scooter électrique CN Gacela Vigor 401 avec selle, dosseret et phare LED. Prix sur demande.",
       "ar": "سكوتر كهربائي CN Gacela Vigor 401 بمقعد ومسند ظهر ومصباح LED. السعر عند الطلب."
+    },
+    "desc": {
+      "fr": "",
+      "ar": ""
     },
     "features": null,
     "badge": {
       "fr": "Nouveau",
       "ar": "جديد"
     },
-    "added_at": "2026-12-06",
-    "id": "cn-gacela-vigor-401"
+    "id": "cn-gacela-vigor-401",
+    "added_at": "2026-12-06"
   },
   {
     "name": "SMARTGYRO Rockway GT",
