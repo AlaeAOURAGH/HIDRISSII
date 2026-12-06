@@ -1,0 +1,168 @@
+// Storefront copy, French and Arabic. Every commercial claim here is one the
+// business already makes (free delivery in Morocco, cash on delivery, 12-month
+// warranty, in-house workshop, showroom in Aïn Aouda). Do not add claims that
+// cannot be verified.
+export const STRINGS = {
+  fr: {
+    dir: 'ltr', switchLang: 'العربية', currency: 'dh',
+    nav: { shop: 'Boutique', models: 'Modèles', why: 'Pourquoi HIDRISSI', showroom: 'Showroom', search: 'Rechercher', cart: 'Panier', menu: 'Menu', close: 'Fermer', home: 'Accueil' },
+    hero: {
+      kicker: 'Mobilité électrique · Maroc',
+      title: ['Le trajet', 'devient', 'l’instant.'],
+      lead: 'Trottinettes électriques sélectionnées, préparées dans notre atelier et livrées gratuitement partout au Maroc. Vous payez à la réception.',
+      shop: 'Voir les trottinettes', explore: 'Explorer les modèles',
+      inStock: n => n + (n > 1 ? ' modèles disponibles' : ' modèle disponible'), from: p => 'À partir de ' + p
+    },
+    trust: [
+      ['Livraison offerte', 'Partout au Maroc, à votre porte.'],
+      ['Paiement à la livraison', 'En espèces, après vérification.'],
+      ['Garantie 12 mois', 'Sur chaque trottinette vendue.'],
+      ['Atelier & SAV', 'Préparation et entretien en interne.']
+    ],
+    featured: { kicker: 'Sélection', title: 'Les modèles du moment', all: 'Tout le catalogue', discover: 'Découvrir' },
+    collections: {
+      kicker: 'Par usage', title: 'Choisissez votre terrain',
+      performance: ['Performance', 'Double moteur, accélérations franches.'],
+      urban: ['Urbain', 'Le quotidien en ville, sans effort.'],
+      longRange: ['Longue autonomie', '55 km et plus par charge.'],
+      lightweight: ['Compact', 'Léger, pliable, facile à porter.'],
+      value: ['Moins de 3 500 dh', 'Entrer dans l’électrique.'],
+      count: n => n + (n > 1 ? ' modèles' : ' modèle')
+    },
+    why: {
+      kicker: 'Pourquoi HIDRISSI', title: 'Un vendeur que vous pouvez visiter.',
+      items: [
+        ['Un showroom réel', 'Venez voir, toucher et essayer les modèles à Aïn Aouda, près de Rabat.'],
+        ['Préparée avant départ', 'Chaque trottinette passe par notre atelier avant d’être expédiée.'],
+        ['Vous payez à la réception', 'Aucun paiement en ligne. Vous vérifiez la trottinette, puis vous réglez.'],
+        ['Un SAV qui répond', 'Garantie 12 mois et atelier interne pour l’entretien et les réparations.']
+      ]
+    },
+    closing: { title: 'Votre prochaine trottinette vous attend.', lead: 'Livrée gratuitement. Payée à la réception.', cta: 'Voir les trottinettes', wa: 'Parler à un conseiller' },
+    catalog: {
+      title: 'Boutique', lead: 'Trottinettes électriques · livraison offerte partout au Maroc',
+      results: n => n + (n > 1 ? ' modèles' : ' modèle'), filters: 'Filtres', sort: 'Trier', reset: 'Tout effacer', apply: n => 'Voir ' + n + (n > 1 ? ' modèles' : ' modèle'),
+      sorts: { recommended: 'Recommandés', priceAsc: 'Prix croissant', priceDesc: 'Prix décroissant', newest: 'Nouveautés' },
+      category: 'Usage', brand: 'Marque', price: 'Prix (dh)', availability: 'Disponibilité', inStockOnly: 'En stock uniquement', condition: 'État', conditions: { new: 'Neuf', used: 'Occasion', refurbished: 'Reconditionné' },
+      specs: 'Caractéristiques', min: 'Min', max: 'Max', loadMore: 'Afficher plus de modèles', shown: (a, b) => a + ' sur ' + b,
+      empty: 'Aucun modèle ne correspond à ces critères.', emptyHint: 'Élargissez un filtre ou effacez la recherche.', all: 'Tous', collection: 'Sélection'
+    },
+    cats: { all: 'Toutes', perf: 'Performance', city: 'Urbain', compact: 'Compact' },
+    spec: { power: 'Puissance', speed: 'Vitesse max.', range: 'Autonomie', battery: 'Batterie', weight: 'Poids', chargeTime: 'Temps de charge', brand: 'Marque', category: 'Usage', price: 'Prix' },
+    units: { power: 'W', speed: 'km/h', range: 'km', battery: 'Wh', weight: 'kg', chargeTime: 'h' },
+    product: {
+      back: 'Boutique', inStock: 'En stock · expédition rapide', outOfStock: 'Rupture de stock', outHint: 'Ce modèle n’est plus disponible pour le moment. Demandez-nous une alternative.',
+      add: 'Ajouter au panier', buy: 'Commander maintenant', ask: 'Une question ? WhatsApp', color: 'Coloris',
+      highlights: 'Points forts', specs: 'Fiche technique', about: 'À propos', delivery: 'Livraison & paiement',
+      deliveryItems: [['Livraison offerte', 'Partout au Maroc.'], ['Paiement à la livraison', 'En espèces, après vérification.'], ['Garantie 12 mois', 'Atelier et SAV internes.']],
+      related: 'Modèles similaires', compare: 'Comparer', compareTitle: 'Face aux modèles proches', photo: (a, b) => a + ' / ' + b,
+      zoom: 'Agrandir la photo', prev: 'Photo précédente', next: 'Photo suivante', save: d => 'Économisez ' + d, notFound: 'Ce modèle est introuvable.', imageError: 'Photo indisponible'
+    },
+    cart: {
+      title: 'Panier', empty: 'Votre panier est vide.', emptyCta: 'Découvrir les trottinettes', subtotal: 'Sous-total', delivery: 'Livraison', free: 'Offerte', total: 'Total',
+      checkout: 'Passer la commande', continue: 'Continuer mes achats', remove: 'Retirer', qty: 'Quantité', added: 'Ajouté au panier', view: 'Voir le panier',
+      max: 'Maximum 3 par modèle', maxLines: 'Maximum 5 modèles par commande', unavailable: 'Plus disponible — retiré de la commande', cod: 'Paiement à la livraison, en espèces.'
+    },
+    checkout: {
+      title: 'Finaliser la commande', step1: 'Vos coordonnées', step2: 'Livraison', step3: 'Paiement',
+      name: 'Nom complet', phone: 'Téléphone', city: 'Ville', address: 'Adresse de livraison', note: 'Note (facultatif)',
+      phName: 'Prénom et nom', phPhone: '06 00 00 00 00', phAddress: 'Quartier, rue, numéro, repère', phNote: 'Coloris, créneau de livraison…',
+      payTitle: 'Paiement à la livraison', payText: 'Vous réglez en espèces à la réception, après avoir vérifié votre trottinette. Aucun paiement en ligne n’est demandé.',
+      submit: 'Confirmer la commande', sending: 'Enregistrement…', summary: 'Récapitulatif', edit: 'Modifier',
+      errName: 'Indiquez votre nom.', errPhone: 'Numéro de téléphone invalide.', errCity: 'Choisissez votre ville.', errAddress: 'Indiquez votre adresse.',
+      errSend: 'La commande n’a pas pu être enregistrée. Vos informations sont conservées — réessayez.', errStock: 'Un modèle de votre panier n’est plus disponible. Vérifiez le panier.',
+      legal: 'En confirmant, vous acceptez d’être contacté par téléphone pour valider la livraison.'
+    },
+    done: {
+      title: 'Commande enregistrée.', lead: 'Un conseiller HIDRISSI vous appelle pour confirmer la livraison. Vous payez à la réception.',
+      ref: 'Référence', wa: 'Envoyer la confirmation sur WhatsApp', waHint: 'Facultatif — accélère la confirmation.', back: 'Retour à la boutique',
+      next: [['Appel de confirmation', 'Nous validons le modèle, l’adresse et le créneau.'], ['Préparation à l’atelier', 'Contrôle et préparation avant expédition.'], ['Livraison & paiement', 'Vous vérifiez, puis vous payez en espèces.']]
+    },
+    footer: { tagline: 'Showroom, atelier et livraison nationale.', place: 'Aïn Aouda · Rabat', maps: 'Itinéraire Google Maps', wa: 'WhatsApp', shop: 'Boutique', service: 'Service', rights: '© 2026 HIDRISSI' },
+    cities: ['Casablanca', 'Rabat', 'Salé', 'Témara', 'Kénitra', 'Marrakech', 'Tanger', 'Fès', 'Meknès', 'Agadir', 'Oujda', 'Tétouan', 'El Jadida', 'Autre ville'],
+    loading: 'Chargement du catalogue…', loadError: 'Le catalogue n’a pas pu être chargé.', retry: 'Réessayer',
+    search: { placeholder: 'Modèle, marque…', title: 'Rechercher', hint: 'Entrée pour voir tous les résultats', none: 'Aucun résultat', brand: 'Marque' },
+    waIntro: 'Bonjour HIDRISSI, je souhaite des informations.'
+  },
+  ar: {
+    dir: 'rtl', switchLang: 'Français', currency: 'درهم',
+    nav: { shop: 'المتجر', models: 'الموديلات', why: 'لماذا هدريسي', showroom: 'المعرض', search: 'بحث', cart: 'السلة', menu: 'القائمة', close: 'إغلاق', home: 'الرئيسية' },
+    hero: {
+      kicker: 'التنقّل الكهربائي · المغرب',
+      title: ['الطريق', 'يصبح', 'متعة.'],
+      lead: 'سكوترات كهربائية مختارة، تُجهَّز في ورشتنا وتُوصَل مجاناً لكل أنحاء المغرب. تدفع عند الاستلام.',
+      shop: 'تصفّح السكوترات', explore: 'اكتشف الموديلات',
+      inStock: n => n + ' موديل متوفر', from: p => 'ابتداءً من ' + p
+    },
+    trust: [
+      ['توصيل مجاني', 'لكل أنحاء المغرب، حتى باب منزلك.'],
+      ['الدفع عند الاستلام', 'نقداً، بعد التحقق.'],
+      ['ضمان 12 شهراً', 'على كل سكوتر مبيع.'],
+      ['ورشة وخدمة ما بعد البيع', 'تجهيز وصيانة داخلية.']
+    ],
+    featured: { kicker: 'مختارات', title: 'موديلات اللحظة', all: 'كل المنتجات', discover: 'اكتشف' },
+    collections: {
+      kicker: 'حسب الاستعمال', title: 'اختر طريقك',
+      performance: ['أداء عالٍ', 'محرّك مزدوج وتسارع قوي.'],
+      urban: ['حضري', 'التنقل اليومي في المدينة بسهولة.'],
+      longRange: ['مدى طويل', '55 كلم أو أكثر بشحنة واحدة.'],
+      lightweight: ['مدمج', 'خفيف وقابل للطي.'],
+      value: ['أقل من 3 500 درهم', 'بداية التنقل الكهربائي.'],
+      count: n => n + ' موديل'
+    },
+    why: {
+      kicker: 'لماذا هدريسي', title: 'بائع يمكنك زيارته.',
+      items: [
+        ['معرض حقيقي', 'تعال وشاهد وجرّب الموديلات في عين عودة قرب الرباط.'],
+        ['مجهّز قبل الإرسال', 'كل سكوتر يمر بورشتنا قبل الشحن.'],
+        ['تدفع عند الاستلام', 'لا دفع عبر الإنترنت. تتحقق من السكوتر ثم تدفع.'],
+        ['خدمة ما بعد البيع', 'ضمان 12 شهراً وورشة داخلية للصيانة والإصلاح.']
+      ]
+    },
+    closing: { title: 'سكوترك القادم في انتظارك.', lead: 'توصيل مجاني. الدفع عند الاستلام.', cta: 'تصفّح السكوترات', wa: 'تحدث مع مستشار' },
+    catalog: {
+      title: 'المتجر', lead: 'سكوترات كهربائية · توصيل مجاني لكل المغرب',
+      results: n => n + ' موديل', filters: 'الفلاتر', sort: 'الترتيب', reset: 'مسح الكل', apply: n => 'عرض ' + n + ' موديل',
+      sorts: { recommended: 'المقترحة', priceAsc: 'السعر تصاعدياً', priceDesc: 'السعر تنازلياً', newest: 'الأحدث' },
+      category: 'الاستعمال', brand: 'الماركة', price: 'السعر (درهم)', availability: 'التوفر', inStockOnly: 'المتوفر فقط', condition: 'الحالة', conditions: { new: 'جديد', used: 'مستعمل', refurbished: 'مجدَّد' },
+      specs: 'المواصفات', min: 'الأدنى', max: 'الأقصى', loadMore: 'عرض المزيد', shown: (a, b) => a + ' من ' + b,
+      empty: 'لا يوجد موديل يطابق هذه المعايير.', emptyHint: 'وسّع أحد الفلاتر أو امسح البحث.', all: 'الكل', collection: 'مختارات'
+    },
+    cats: { all: 'الكل', perf: 'أداء عالٍ', city: 'حضري', compact: 'مدمج' },
+    spec: { power: 'القوة', speed: 'السرعة القصوى', range: 'المدى', battery: 'البطارية', weight: 'الوزن', chargeTime: 'مدة الشحن', brand: 'الماركة', category: 'الاستعمال', price: 'السعر' },
+    units: { power: 'واط', speed: 'كلم/س', range: 'كلم', battery: 'واط·س', weight: 'كلغ', chargeTime: 'س' },
+    product: {
+      back: 'المتجر', inStock: 'متوفر · شحن سريع', outOfStock: 'نفدت الكمية', outHint: 'هذا الموديل غير متوفر حالياً. اسألنا عن بديل.',
+      add: 'أضف إلى السلة', buy: 'اطلب الآن', ask: 'سؤال؟ واتساب', color: 'اللون',
+      highlights: 'المميزات', specs: 'المواصفات التقنية', about: 'نبذة', delivery: 'التوصيل والدفع',
+      deliveryItems: [['توصيل مجاني', 'لكل أنحاء المغرب.'], ['الدفع عند الاستلام', 'نقداً، بعد التحقق.'], ['ضمان 12 شهراً', 'ورشة وخدمة داخلية.']],
+      related: 'موديلات مشابهة', compare: 'قارن', compareTitle: 'مقارنة مع موديلات قريبة', photo: (a, b) => a + ' / ' + b,
+      zoom: 'تكبير الصورة', prev: 'الصورة السابقة', next: 'الصورة التالية', save: d => 'وفّر ' + d, notFound: 'هذا الموديل غير موجود.', imageError: 'الصورة غير متوفرة'
+    },
+    cart: {
+      title: 'السلة', empty: 'سلتك فارغة.', emptyCta: 'اكتشف السكوترات', subtotal: 'المجموع الفرعي', delivery: 'التوصيل', free: 'مجاني', total: 'المجموع',
+      checkout: 'إتمام الطلب', continue: 'متابعة التسوق', remove: 'حذف', qty: 'الكمية', added: 'أضيف إلى السلة', view: 'عرض السلة',
+      max: '3 كحد أقصى لكل موديل', maxLines: '5 موديلات كحد أقصى لكل طلب', unavailable: 'لم يعد متوفراً — حُذف من الطلب', cod: 'الدفع عند الاستلام، نقداً.'
+    },
+    checkout: {
+      title: 'إتمام الطلب', step1: 'معلوماتك', step2: 'التوصيل', step3: 'الدفع',
+      name: 'الاسم الكامل', phone: 'الهاتف', city: 'المدينة', address: 'عنوان التوصيل', note: 'ملاحظة (اختياري)',
+      phName: 'الاسم والنسب', phPhone: '06 00 00 00 00', phAddress: 'الحي، الشارع، الرقم، نقطة دلالة', phNote: 'اللون، وقت التوصيل…',
+      payTitle: 'الدفع عند الاستلام', payText: 'تدفع نقداً عند الاستلام بعد التحقق من السكوتر. لا يُطلب أي دفع عبر الإنترنت.',
+      submit: 'تأكيد الطلب', sending: 'جارٍ التسجيل…', summary: 'ملخص الطلب', edit: 'تعديل',
+      errName: 'أدخل اسمك.', errPhone: 'رقم الهاتف غير صالح.', errCity: 'اختر مدينتك.', errAddress: 'أدخل عنوانك.',
+      errSend: 'لم نتمكن من تسجيل الطلب. معلوماتك محفوظة — أعد المحاولة.', errStock: 'أحد الموديلات في سلتك لم يعد متوفراً. تحقق من السلة.',
+      legal: 'بتأكيد الطلب، توافق على أن نتصل بك هاتفياً لتأكيد التوصيل.'
+    },
+    done: {
+      title: 'تم تسجيل طلبك.', lead: 'سيتصل بك مستشار هدريسي لتأكيد التوصيل. تدفع عند الاستلام.',
+      ref: 'المرجع', wa: 'أرسل التأكيد عبر واتساب', waHint: 'اختياري — يسرّع التأكيد.', back: 'العودة إلى المتجر',
+      next: [['مكالمة التأكيد', 'نؤكد الموديل والعنوان والموعد.'], ['التجهيز في الورشة', 'فحص وتجهيز قبل الشحن.'], ['التوصيل والدفع', 'تتحقق، ثم تدفع نقداً.']]
+    },
+    footer: { tagline: 'معرض، ورشة وتوصيل وطني.', place: 'عين عودة · الرباط', maps: 'الموقع على خرائط Google', wa: 'واتساب', shop: 'المتجر', service: 'الخدمة', rights: '© 2026 هدريسي' },
+    cities: ['الدار البيضاء', 'الرباط', 'سلا', 'تمارة', 'القنيطرة', 'مراكش', 'طنجة', 'فاس', 'مكناس', 'أكادير', 'وجدة', 'تطوان', 'الجديدة', 'مدينة أخرى'],
+    loading: 'جارٍ تحميل المنتجات…', loadError: 'تعذّر تحميل المنتجات.', retry: 'أعد المحاولة',
+    search: { placeholder: 'الموديل، الماركة…', title: 'بحث', hint: 'اضغط Enter لعرض كل النتائج', none: 'لا نتائج', brand: 'ماركة' },
+    waIntro: 'مرحباً هدريسي، أريد بعض المعلومات.'
+  }
+};

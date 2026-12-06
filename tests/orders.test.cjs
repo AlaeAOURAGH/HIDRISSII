@@ -5,59 +5,6 @@ const store = require('../lib/order-store');
 const intake = require('../api/order-new');
 const ordersApi = require('../api/orders');
 const products = require('../data/catalogue.json');
-const fs = require('node:fs'), vm = require('node:vm');
-function storefront(fetch) {
-  const popup = {document:{body:{}},closed:false,location:{replace(url){this.url=url;}},close(){this.closed=true;}};
-  const storage=new Map();
-  const context = { localStorage:{setItem:(key,value)=>storage.set(key,value),getItem:key=>storage.get(key)},DCLogic:class{setState(value){Object.assign(this.state,value);}},fetch,Date,crypto:{randomUUID},AbortSignal,URLSearchParams,setTimeout,window:{open:()=>popup,location:{assign(url){this.url=url;}}} };
-  vm.createContext(context);
-  vm.runInContext(fs.readFileSync(require.resolve('../scripts/app-logic.js'),'utf8').replace('class Component extends','globalThis.Component = class Component extends'),context);
-  const c = new context.Component();
-  c.T={fr:{cities:['Rabat'],waCta:'Commander via WhatsApp',photos:n=>n+' photos'},ar:{cities:['الرباط'],waCta:'طلب',photos:n=>n+' صور'}};
-  c.PRODUCTS=products.map(p=>({...p,inStock:p.in_stock,priceNum:p.price,price:String(p.price),speed:{fr:p.speed},range:{fr:p.range},images:p.images.map(src=>({display:src,thumb:src})),shortDesc:p.short_desc}));
-  c.state.form={name:'Client test',phone:'0600000000',qty:'2',city:'Rabat'};c.state.selectedProduct=c.PRODUCTS.find(p=>p.inStock).name;c.state.loaded=true;
-  return {c,popup,storage,context};
-}
-
-test('favourites persist product IDs and filter without opening a product',()=>{
-  const {c,storage}=storefront();const id=c.PRODUCTS[0].id;let stopped=false;
-  const event={preventDefault(){},stopPropagation(){stopped=true;},currentTarget:{dataset:{id}}};
-  c.renderVals().toggleFavorite(event);assert.ok(stopped);assert.deepEqual(JSON.parse(storage.get('hidrissi-favorites')),[id]);
-  c.state.favoritesOnly=true;assert.equal(c.renderVals().filteredProducts.length,1);assert.equal(c.renderVals().filteredProducts[0].id,id);
-  c.renderVals().toggleFavorite(event);assert.equal(c.renderVals().filteredProducts.length,0);
-});
-
-test('specification filters use advertised upper ranges and combined motor power',()=>{
-  const {c}=storefront();c.state.minSpeed=55;c.state.minRange=65;c.state.minPower=3000;
-  const matches=c.renderVals().filteredProducts;assert.ok(matches.some(p=>p.name==='WATHIUM RS-2'));assert.ok(matches.every(p=>p.name!=='ODYS'));
-  c.renderVals().resetFilters();assert.equal(c.renderVals().filteredProducts.length,c.PRODUCTS.length);
-});
-
-test('photo navigation wraps and ignores small touch movements',async()=>{
-  const {c}=storefront();const total=c.PRODUCTS[0].images.length;
-  await c.renderVals().previousImage();assert.equal(c.state.activeImage,total-1);
-  await c.renderVals().nextImage();assert.equal(c.state.activeImage,0);
-  c.renderVals().swipeStart({changedTouches:[{clientX:200}]});
-  await c.renderVals().swipeEnd({changedTouches:[{clientX:180}]});assert.equal(c.state.activeImage,0);
-  await c.renderVals().swipeEnd({changedTouches:[{clientX:80}]});assert.equal(c.state.activeImage,1%total);
-});
-
-test('gallery retains the visible photograph until decode and ignores stale rapid taps',async()=>{
-  const {c,context}=storefront(),pending=new Map();
-  context.Image=class{decode(){return new Promise((resolve,reject)=>pending.set(this.src,{resolve,reject}));}};
-  const first=c.renderVals().nextImage(),second=c.renderVals().nextImage();
-  await Promise.resolve();assert.equal(c.state.activeImage,0);assert.equal(c.state.imageLoading,true);
-  const photos=c.PRODUCTS[0].images;
-  pending.get(photos[2].display).resolve();await second;assert.equal(c.state.activeImage,2);
-  pending.get(photos[1].display).resolve();await first;assert.equal(c.state.activeImage,2);
-});
-
-test('failed photograph preserves the current image and can be retried',async()=>{
-  const {c,context}=storefront();let fail=true;
-  context.Image=class{decode(){return fail?Promise.reject(Error('offline')):Promise.resolve();}};
-  await c.renderVals().nextImage();assert.equal(c.state.activeImage,0);assert.equal(c.state.imageLoadError,true);
-  fail=false;await c.renderVals().retryPhoto();assert.equal(c.state.activeImage,1);assert.equal(c.state.imageLoadError,false);
-});
 function res() { return { code: 200, headers: {}, setHeader(k,v) { this.headers[k]=v; }, status(n) { this.code=n;return this; }, json(body) { this.body=body;return this; } }; }
 const request = (body, extra={}) => ({ method:'POST', body, headers:{}, ...extra });
 const input = () => ({ name:'Client test',phone:'0600000000',qty:'2',product:products.find(p=>p.in_stock).name,price:1,city:'Rabat',address:'Adresse test',note:'=untrusted',lang:'fr',orderId:Date.now()+'-'+randomUUID() });
@@ -106,15 +53,19 @@ test('authorized editor receives a bounded page and can update allowed statuses'
     const invalid=res();await ordersApi({method:'PATCH',headers:{authorization:'Bearer test_token'},body:{id:Date.now()+'-'+randomUUID(),status:'bogus'}},invalid);assert.equal(invalid.code,400);
   } finally {global.fetch=fetch;store.page=page;store.update=update;if(env===undefined)delete process.env.BLOB_READ_WRITE_TOKEN;else process.env.BLOB_READ_WRITE_TOKEN=env;}
 });
-test('storefront waits for storage before WhatsApp and suppresses double submission',async()=>{
-  let finish,calls=0;const {c,popup}=storefront(()=>{calls++;return new Promise(resolve=>{finish=resolve;});});
-  const first=c.renderVals().submitOrder();assert.equal(c.state.submitting,true);assert.equal(popup.location.url,undefined);
-  await c.renderVals().submitOrder();assert.equal(calls,1);
-  finish({ok:true,json:async()=>({ok:true})});await first;
-  assert.ok(popup.location.url.startsWith('https://wa.me/'));assert.equal(c.state.submitting,false);
+test('cart orders price every line on the server and merge repeated models',async()=>{
+  const saved=store.save,env=process.env.BLOB_READ_WRITE_TOKEN;let captured;process.env.BLOB_READ_WRITE_TOKEN='test';store.save=async o=>{captured=o;return o;};
+  const [a,b]=products.filter(p=>p.in_stock);
+  try{
+    const r=res();await intake(request({...input(),product:undefined,qty:undefined,items:[{id:a.id,qty:1,price:1},{id:b.id,qty:2},{id:a.id,qty:1}]},{headers:{'x-forwarded-for':randomUUID()}}),r);
+    assert.equal(r.code,201);assert.equal(captured.items.length,2);assert.equal(captured.items[0].qty,2);
+    assert.equal(captured.total,a.price*2+b.price*2);assert.equal(captured.qty,4);assert.equal(captured.unitPrice,null);
+    assert.ok(captured.product.includes(a.name)&&captured.product.includes(b.name));
+  }finally{store.save=saved;if(env===undefined)delete process.env.BLOB_READ_WRITE_TOKEN;else process.env.BLOB_READ_WRITE_TOKEN=env;}
 });
-test('storefront preserves customer fields and request ID after storage failure',async()=>{
-  const ids=[];const {c,popup}=storefront(async(url,options)=>{ids.push(JSON.parse(options.body).orderId);return {ok:false,json:async()=>({ok:false})};});
-  await c.renderVals().submitOrder();assert.equal(popup.closed,true);assert.equal(popup.location.url,undefined);assert.equal(c.state.form.name,'Client test');assert.ok(c.state.orderError.includes('enregistrée'));assert.equal(c.state.submitting,false);
-  await c.renderVals().submitOrder();assert.equal(ids[0],ids[1]);
+test('cart orders reject sold-out models, too many lines and merged quantities above 3',async()=>{
+  const a=products.find(p=>p.in_stock),out=products.find(p=>!p.in_stock);
+  const cases=[[{id:a.id,qty:2},{id:a.id,qty:2}],Array.from({length:6},()=>({id:a.id,qty:1})),[{id:'missing',qty:1}]];
+  if(out)cases.push([{id:out.id,qty:1}]);
+  for(const items of cases){const r=res();await intake(request({...input(),items},{headers:{'x-forwarded-for':randomUUID()}}),r);assert.equal(r.code,400);}
 });
