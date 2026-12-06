@@ -40,7 +40,7 @@ collections:
       - {label: En rupture de stock, field: in_stock, pattern: false}
     fields:
       - {name: name, label: Nom du produit, widget: string, hint: 'Exemple : WATHIUM RS-2. Ce nom est visible par les clients.'}
-      - {name: price, label: Prix de vente (dh), widget: number, value_type: float, min: 0, hint: 'Écrivez uniquement le montant. Exemple : 6300. Ne saisissez pas « dh ».'}
+      - {name: price, label: Prix de vente (dh), widget: number, value_type: float, min: 0, hint: 'Écrivez uniquement le montant. Exemple : 6300. Ne saisissez pas « dh ». Mettez 0 pour afficher « Prix sur demande » (commande via WhatsApp).'}
       - {name: in_stock, label: Disponible à la vente, widget: boolean, default: true, hint: 'Activé : les clients peuvent commander. Désactivé : le produit reste visible avec la mention Rupture de stock.'}
       - name: images
         label: Photos du produit

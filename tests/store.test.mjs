@@ -117,3 +117,17 @@ test('with no accessories yet the site offers a WhatsApp request instead of an e
   const state = { lang: 'fr', products, byId, cart: [], route: { view: 'home' }, waLink: m => 'https://wa.me/1?text=' + encodeURIComponent(m) };
   assert.match(home(state), /acc-banner/);
 });
+
+test('a model without a price is shown as "price on request" and can never be ordered', () => {
+  const [p] = normalizeCatalog({ products: [{ id: 'x-req', name: 'Sur demande', price: 0, in_stock: true, images: [{ src: '/img/x.jpg' }] }] });
+  assert.equal(p.onRequest, true);
+  assert.equal(p.inStock, false);
+  const html = card(p, 'fr');
+  assert.match(html, /Prix sur demande/);
+  assert.doesNotMatch(html, /data-add=/);
+  assert.doesNotMatch(html, /0\s*dh/);
+  const sorted = query([...products, p], { ...DEFAULT_QUERY, kind: 'scooter', sort: 'priceAsc', pageSize: 999 }).all;
+  const firstReq = sorted.findIndex(m => m.onRequest);
+  assert.ok(firstReq > 0 && sorted.slice(firstReq).every(m => m.onRequest));
+  assert.ok(query([...products, p], { ...DEFAULT_QUERY, priceMax: 3500 }).all.every(m => !m.onRequest));
+});

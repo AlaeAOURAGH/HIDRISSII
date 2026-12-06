@@ -67,6 +67,7 @@ const catHref = p => p.kind === 'accessory' ? accHref({ cat: p.category }) : sho
 const pct = p => p.oldPrice ? Math.round((1 - p.price / p.oldPrice) * 100) : 0;
 
 function priceBlock(p, lang, cls = '') {
+  if (p.onRequest) return `<span class="price on-request ${cls}"><b>${esc(t(lang).m.onRequest)}</b></span>`;
   return `<span class="price ${cls}"><b>${money(p.price, lang)}</b>${p.oldPrice ? `<s>${money(p.oldPrice, lang)}</s>` : ''}</span>`;
 }
 const specChips = (p, lang) => [[I.bolt, p.power], [I.gauge, specText(p, 'speed', lang)], [I.route, specText(p, 'range', lang)]]
@@ -75,7 +76,7 @@ const specChips = (p, lang) => [[I.bolt, p.power], [I.gauge, specText(p, 'speed'
 // ---------- Product card ----------
 export function card(p, lang, { eager = false, sizes } = {}) {
   const L = t(lang), M = L.m, off = pct(p);
-  return `<article class="pcard${p.inStock ? '' : ' is-out'}">
+  return `<article class="pcard${p.inStock || p.onRequest ? '' : ' is-out'}">
   <a class="pcard-media plate" href="${productHref(p)}" data-nav tabindex="-1" aria-hidden="true">${pic(p.images[0], '', { eager, sizes })}</a>
   <div class="pcard-tags">${off ? `<span class="tag tag-sale">${esc(M.off(off))}</span>` : ''}${p.badge ? `<span class="tag">${tx(p.badge, lang)}</span>` : ''}</div>
   <div class="pcard-body">
@@ -84,10 +85,10 @@ export function card(p, lang, { eager = false, sizes } = {}) {
     ${p.kind === 'accessory' ? `<p class="pcard-compat">${p.compatible ? `${I.check}${esc(M.compatible)} : ${esc(p.compatible)}` : esc(L.cats[p.category] || '')}</p>` : `<ul class="pcard-specs">${specChips(p, lang)}</ul>`}
     <div class="pcard-foot">
       ${priceBlock(p, lang)}
-      <p class="pcard-ship ${p.inStock ? 'ok' : 'no'}">${p.inStock ? I.truck + esc(M.freeDelivery) : esc(L.product.outOfStock)}</p>
+      <p class="pcard-ship ${p.inStock || p.onRequest ? 'ok' : 'no'}">${p.inStock || p.onRequest ? I.truck + esc(M.freeDelivery) : esc(L.product.outOfStock)}</p>
       ${p.inStock
-        ? `<button class="btn btn-cta btn-sm wide" type="button" data-add="${esc(p.id)}" aria-label="${esc(L.product.add)} — ${esc(p.name)}">${I.bag}<span>${esc(L.product.add)}</span></button>`
-        : `<a class="btn btn-outline btn-sm wide" href="${productHref(p)}" data-nav>${esc(M.viewModel)}</a>`}
+        ? `<button class="btn btn-cta btn-sm wide" type="button" data-add="${esc(p.id)}" aria-label="${esc(L.product.add)} — ${esc(p.name)}">${I.bag}<span class="lbl-long">${esc(L.product.add)}</span><span class="lbl-short" aria-hidden="true">${esc(M.addShort)}</span></button>`
+        : `<a class="btn btn-outline btn-sm wide" href="${productHref(p)}" data-nav>${esc(p.onRequest ? M.askPrice : M.viewModel)}</a>`}
     </div>
   </div>
 </article>`;
@@ -316,12 +317,13 @@ ${crumbs(L, [p.kind === 'accessory' ? [M.accessories, accHref()] : [L.nav.shop, 
       <li class="ok">${I.truck}<span><b>${esc(M.shipLong)}</b></span></li>
       <li>${I.cash}<span>${esc(M.codLong)}</span></li>
     </ul>
-    <p class="stock ${p.inStock ? 'ok' : 'no'}"><span class="dot"></span>${esc(p.inStock ? L.product.inStock : L.product.outOfStock)}</p>
+    ${p.onRequest ? '' : `<p class="stock ${p.inStock ? 'ok' : 'no'}"><span class="dot"></span>${esc(p.inStock ? L.product.inStock : L.product.outOfStock)}</p>`}
     ${p.colors.length ? `<fieldset class="colors"><legend>${esc(L.product.color)}</legend>${p.colors.map(c => `<label class="color"><input type="radio" name="color" value="${esc(c)}"${(s.color || p.colors[0]) === c ? ' checked' : ''} data-color><span>${esc(c)}</span></label>`).join('')}</fieldset>` : ''}
     ${p.inStock ? `<div class="qty-row"><span>${esc(M.qtyLabel)}</span><div class="stepper" role="group" aria-label="${esc(L.cart.qty)}"><button type="button" data-pqty="-1" aria-label="−">${I.minus}</button><output aria-live="polite">${s.qty}</output><button type="button" data-pqty="1" aria-label="+">${I.plus}</button></div></div>
     <button type="button" class="btn btn-cta btn-lg wide" data-add-current>${I.bag} ${esc(L.product.add)}</button>
-    <button type="button" class="btn btn-buy btn-lg wide" data-buy-now>${esc(L.product.buy)}</button>` : `<p class="out-hint">${esc(L.product.outHint)}</p>`}
-    <a class="btn btn-outline wide" href="${esc(wa)}" target="_blank" rel="noopener">${I.wa} ${esc(L.product.ask)}</a>
+    <button type="button" class="btn btn-buy btn-lg wide" data-buy-now>${esc(L.product.buy)}</button>` : p.onRequest ? `<p class="out-hint">${esc(M.onRequestHint)}</p>
+    <a class="btn btn-wa btn-lg wide" href="${esc(s.waLink(M.askPrice + ' : ' + p.name))}" target="_blank" rel="noopener">${I.wa} ${esc(M.askPrice)}</a>` : `<p class="out-hint">${esc(L.product.outHint)}</p>`}
+    ${p.onRequest ? '' : `<a class="btn btn-outline wide" href="${esc(wa)}" target="_blank" rel="noopener">${I.wa} ${esc(L.product.ask)}</a>`}
     <dl class="seller"><div><dt>${esc(M.soldBy)}</dt><dd>${I.store} ${esc(M.seller)}</dd></div><div><dt>${I.shield}</dt><dd>${esc(M.warranty)}</dd></div><div><dt>${I.pin}</dt><dd>${esc(L.footer.place)}</dd></div></dl>
   </aside>
 </section>
