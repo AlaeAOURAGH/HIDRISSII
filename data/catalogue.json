@@ -51,8 +51,8 @@
     "brand": "CN Gacela",
     "category": "city",
     "power": "",
-    "speed": "",
-    "range": "",
+    "speed": "75km",
+    "range": "150km",
     "short_desc": {
       "fr": "Scooter électrique CN Gacela Vigor 401 avec selle, dosseret et phare LED. Prix sur demande.",
       "ar": "سكوتر كهربائي CN Gacela Vigor 401 بمقعد ومسند ظهر ومصباح LED. السعر عند الطلب."
