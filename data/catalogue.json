@@ -1732,5 +1732,29 @@
     "features": null,
     "badge": null,
     "id": "370674c3-79c8-43ba-b18a-ee6822093b0a"
+  },
+  {
+    "name": "AEMORED M41",
+    "price": 8990,
+    "in_stock": true,
+    "images": [
+      "/uploads/8965c8d6-dccd-4cb2-91b6-421776dc5548.jpg"
+    ],
+    "brand": "ECOXTREM",
+    "category": "city",
+    "power": "4000w",
+    "speed": "80km",
+    "range": "70km",
+    "short_desc": {
+      "fr": "moteur 4000w batterie 60V vitesse 80km",
+      "ar": "موطور 4000 البطارية 60 السرعة 80"
+    },
+    "desc": {
+      "fr": "",
+      "ar": ""
+    },
+    "features": null,
+    "badge": null,
+    "id": "3b548d14-8310-492a-becd-4e84fa7be22e"
   }
 ]
