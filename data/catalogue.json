@@ -1756,5 +1756,29 @@
     "features": null,
     "badge": null,
     "id": "3b548d14-8310-492a-becd-4e84fa7be22e"
+  },
+  {
+    "name": "ARMORED M41",
+    "price": 8990,
+    "in_stock": true,
+    "images": [
+      "/uploads/8965c8d6-dccd-4cb2-91b6-421776dc5548.jpg"
+    ],
+    "brand": "ECOXTREM",
+    "category": "city",
+    "power": "4000W",
+    "speed": "80m",
+    "range": "70km",
+    "short_desc": {
+      "fr": "LA QUALITé et le luxe",
+      "ar": "الجودة و الفخامة"
+    },
+    "desc": {
+      "fr": "",
+      "ar": ""
+    },
+    "features": null,
+    "badge": null,
+    "id": "1275d848-d4ed-4153-b837-8590e94dad9e"
   }
 ]
