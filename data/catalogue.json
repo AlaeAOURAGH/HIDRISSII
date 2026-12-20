@@ -928,7 +928,7 @@
   {
     "name": "MAX WHEEL GT4",
     "price": 4700,
-    "in_stock": false,
+    "in_stock": true,
     "images": [
       "/img/max-wheel-gt4-front-1200.webp",
       "/img/max-wheel-gt4-1-1200.webp",
