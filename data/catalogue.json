@@ -1686,7 +1686,7 @@
   {
     "name": "Honeywhale M2 Pro",
     "price": 2300,
-    "in_stock": true,
+    "in_stock": false,
     "images": [
       "/uploads/honeywhale-m2-pro-showroom.webp",
       "/uploads/58d854f2-411b-41da-9e75-c3a5fcc643e4.jpg"
