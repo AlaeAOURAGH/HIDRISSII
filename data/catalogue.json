@@ -1711,7 +1711,7 @@
   {
     "name": "SoFlow SO3 Gen 2",
     "price": 3200,
-    "in_stock": true,
+    "in_stock": false,
     "images": [
       "/uploads/soflow-so3-gen2-showroom.webp",
       "/uploads/9918c640-0a84-4783-b753-98cb94e4d6cc.jpg"
